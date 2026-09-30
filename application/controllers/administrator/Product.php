@@ -12,11 +12,10 @@ class Product extends MY_Controller  {
 		$data = array();
 		$data['page_title']='Product';
 		$data['button_value'] = 'Add Product';
-		$data['name']='';
-		$data['city']='';
-		$data['contact_no']='';
-		$data['id']='';
-		$this->load->view('administrator/products',$data);
+		$data['par_menu'] = 'product';
+		$data['sub_menu'] = 'all_products';
+		$data['product_category'] = $this->Crud_Model->getDatafromtablewhere('category', array('status' => 1), 'ASC');
+		$this->load->view('administrator/products', $data);
 	}
 	public function add()
 	{ 		
@@ -456,41 +455,68 @@ class Product extends MY_Controller  {
 	{
 		$delete = $this->Crud_Model->DeletData($row_id,'id','product_extra');
 	}
-		function get_dt_product()
+	function get_dt_product()
 	{
-		$requestData= $_REQUEST;
-        $this->db->select("p.*,c.name as collectionname,pi.image_name");
+		$requestData = $_REQUEST;
+		$cat_id = isset($requestData['cat_id']) ? $requestData['cat_id'] : '';
+		$status_filter = isset($requestData['status_filter']) ? $requestData['status_filter'] : '';
+
+		// 1. Total records (unfiltered)
+		$tot_rec = $this->db->select("p.id")->from('product p')->where('p.isdelete', 0)->get()->result_array();
+		$totalData = count($tot_rec);
+
+		// 2. Count filtered records
+		$this->db->select("p.id");
 		$this->db->from('product p');
-		$this->db->join('category c','c.id = p.collectiontype','LEFT');
-		$this->db->join('product_image pi','pi.product_id=p.id','LEFT');
-        if(!empty($requestData['search']['value'])) {
-        	$this->db->group_start();
-            $this->db->or_like('p.name',$requestData['search']['value']);
-            $this->db->or_like('c.name',$requestData['search']['value']);
-			 $this->db->or_like('p.productcode',$requestData['search']['value']);
-            $this->db->group_end();
-        }
-        $this->db->group_by('p.id');
-        $this->db->order_by('p.id', 'DESC');
-        $query = $this->db->get();
-        $totalData = $query->num_rows();
-        $totalFiltered = $totalData;
-        $this->db->select("p.*,c.name as collectionname,pi.image_name");
-		$this->db->from('product p');
-		$this->db->join('category c','c.id = p.collectiontype','LEFT');
-		$this->db->join('product_image pi','pi.product_id=p.id','LEFT');
-        if(!empty($requestData['search']['value'])) {
-        	$this->db->group_start();
-            $this->db->or_like('p.name',$requestData['search']['value']);
-            $this->db->or_like('c.name',$requestData['search']['value']);
-			 $this->db->or_like('p.productcode',$requestData['search']['value']);
-            $this->db->group_end();
-        }
+		$this->db->join('category c', 'c.id = p.collectiontype', 'LEFT');
+		$this->db->where('p.isdelete', 0);
+
+		if (!empty($cat_id) && $cat_id != 'All') {
+			$this->db->where('p.collectiontype', $cat_id);
+		}
+		if ($status_filter !== '' && $status_filter != 'All') {
+			$this->db->where('p.status', $status_filter);
+		}
+
+		if (!empty($requestData['search']['value'])) {
+			$this->db->group_start();
+			$this->db->or_like('p.name', $requestData['search']['value']);
+			$this->db->or_like('c.name', $requestData['search']['value']);
+			$this->db->or_like('p.productcode', $requestData['search']['value']);
+			$this->db->group_end();
+		}
 		$this->db->group_by('p.id');
-        $this->db->order_by('p.id', 'DESC');
-        $this->db->limit($requestData['length'], $requestData['start']);
-        $query1 = $this->db->get();
-        $row=$query1->result_array();
+		$query_filtered = $this->db->get();
+		$totalFiltered = $query_filtered->num_rows();
+
+		// 3. Get actual row results
+		$this->db->select("p.*, c.name as collectionname, pi.image_name");
+		$this->db->from('product p');
+		$this->db->join('category c', 'c.id = p.collectiontype', 'LEFT');
+		$this->db->join('product_image pi', 'pi.product_id = p.id', 'LEFT');
+		$this->db->where('p.isdelete', 0);
+
+		if (!empty($cat_id) && $cat_id != 'All') {
+			$this->db->where('p.collectiontype', $cat_id);
+		}
+		if ($status_filter !== '' && $status_filter != 'All') {
+			$this->db->where('p.status', $status_filter);
+		}
+
+		if (!empty($requestData['search']['value'])) {
+			$this->db->group_start();
+			$this->db->or_like('p.name', $requestData['search']['value']);
+			$this->db->or_like('c.name', $requestData['search']['value']);
+			$this->db->or_like('p.productcode', $requestData['search']['value']);
+			$this->db->group_end();
+		}
+		$this->db->group_by('p.id');
+		$this->db->order_by('p.id', 'DESC');
+		if (isset($requestData['length']) && $requestData['length'] > 0) {
+			$this->db->limit($requestData['length'], $requestData['start']);
+		}
+		$query1 = $this->db->get();
+		$row = $query1->result_array();
         $k=$requestData['start'] + 1;
         $data = array();
         foreach ($row as $key => $value) 

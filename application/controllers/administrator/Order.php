@@ -20,59 +20,133 @@ class order extends MY_Controller {
 
 	public function view_order_ajax_data()
 	{
-		$requestData= $_REQUEST;
-		
-		$tot_rec=$this->db->select("id")->from('customer_bill')->get()->result_array();
+		$requestData = $_REQUEST;
+		$status_filter = isset($requestData['status_filter']) ? $requestData['status_filter'] : '';
+		$paid_status = isset($requestData['paid_status']) ? $requestData['paid_status'] : '';
+		$from_date = isset($requestData['from_date']) && !empty($requestData['from_date']) ? date("Y-m-d", strtotime(str_replace("/", "-", $requestData['from_date']))) : '';
+		$to_date = isset($requestData['to_date']) && !empty($requestData['to_date']) ? date("Y-m-d", strtotime(str_replace("/", "-", $requestData['to_date']))) : '';
+
+		// 1. Total unfiltered records
+		$tot_rec = $this->db->select("id")->from('customer_bill')->get()->result_array();
 		$totalData = count($tot_rec);
-       	$totalFiltered = $totalData; 	
-		$this->db->select("customer_bill.*,users.name,users.surname");
-        $this->db->from('customer_bill');                
-        if(!empty($requestData['search']['value'])) {
-        	$this->db->group_start();
-            $this->db->or_like('customer_bill.series',$requestData['search']['value']);
-            $this->db->or_like('customer_bill.billing_city',$requestData['search']['value']);
-            $this->db->or_like('users.name',$requestData['search']['value']);
-            $this->db->group_end();
-        }
-        $this->db->join('users', 'customer_bill.customer_id = users.id','LEFT');
-        //$this->db->where('customer_bill.status',1);
-		$this->db->order_by('customer_bill.order_id','DESC');
-        $this->db->limit($requestData['length'], $requestData['start']);
-        $query1 = $this->db->get();
-        $row=$query1->result_array();	
-       // echo $this->db->last_query();			
-		$k=$requestData['start'] + 1;
-        $data = array();
-        foreach ($row as $key => $val) 
-        { 
-			$mylink = base_url()."administrator/order/view/".md5($val['order_id']); 
-			$detail = base_url()."administrator/order/detail/".md5($val['order_id']); 
-            $nestedData = array();
-            $nestedData[] = $k;
-            $nestedData[] = $val['order_id']."<br>".$val['razorpay_payment_id'];
-            $nestedData[] = date('d/m/Y',strtotime($val['oreder_date']));
-			 $nestedData[] = $val['name']." ".$val['surname'];
-            $nestedData[] = $val['billing_city'];
-        //    $nestedData[] = $val['total_amount'];
-            $nestedData[] = $val['final_total'];           
-            if($val['paid_status']==1)
-            {
+
+		// 2. Count filtered records
+		$this->db->select("customer_bill.id");
+		$this->db->from('customer_bill');
+		$this->db->join('users', 'customer_bill.customer_id = users.id', 'LEFT');
+
+		if ($status_filter !== '' && $status_filter !== 'all') {
+			if ($status_filter === 'pending' || $status_filter === '0') {
+				$this->db->where('customer_bill.delivery_status', 0);
+			} else if ($status_filter === 'dispatch' || $status_filter === '1') {
+				$this->db->where('customer_bill.delivery_status', 1);
+			} else if ($status_filter === 'delivered' || $status_filter === '2') {
+				$this->db->where('customer_bill.delivery_status', 2);
+			} else if ($status_filter === 'cancelled' || $status_filter === '3') {
+				$this->db->where('customer_bill.delivery_status', 3);
+			}
+		}
+
+		if ($paid_status !== '' && $paid_status !== 'all') {
+			$this->db->where('customer_bill.paid_status', $paid_status);
+		}
+
+		if (!empty($from_date)) {
+			$this->db->where('customer_bill.oreder_date >=', $from_date);
+		}
+		if (!empty($to_date)) {
+			$this->db->where('customer_bill.oreder_date <=', $to_date);
+		}
+
+		if (!empty($requestData['search']['value'])) {
+			$this->db->group_start();
+			$this->db->or_like('customer_bill.series', $requestData['search']['value']);
+			$this->db->or_like('customer_bill.order_id', $requestData['search']['value']);
+			$this->db->or_like('customer_bill.billing_city', $requestData['search']['value']);
+			$this->db->or_like('users.name', $requestData['search']['value']);
+			$this->db->or_like('users.surname', $requestData['search']['value']);
+			$this->db->group_end();
+		}
+
+		$query_filtered = $this->db->get();
+		$totalFiltered = $query_filtered->num_rows();
+
+		// 3. Actual Data Query
+		$this->db->select("customer_bill.*, users.name, users.surname");
+		$this->db->from('customer_bill');
+		$this->db->join('users', 'customer_bill.customer_id = users.id', 'LEFT');
+
+		if ($status_filter !== '' && $status_filter !== 'all') {
+			if ($status_filter === 'pending' || $status_filter === '0') {
+				$this->db->where('customer_bill.delivery_status', 0);
+			} else if ($status_filter === 'dispatch' || $status_filter === '1') {
+				$this->db->where('customer_bill.delivery_status', 1);
+			} else if ($status_filter === 'delivered' || $status_filter === '2') {
+				$this->db->where('customer_bill.delivery_status', 2);
+			} else if ($status_filter === 'cancelled' || $status_filter === '3') {
+				$this->db->where('customer_bill.delivery_status', 3);
+			}
+		}
+
+		if ($paid_status !== '' && $paid_status !== 'all') {
+			$this->db->where('customer_bill.paid_status', $paid_status);
+		}
+
+		if (!empty($from_date)) {
+			$this->db->where('customer_bill.oreder_date >=', $from_date);
+		}
+		if (!empty($to_date)) {
+			$this->db->where('customer_bill.oreder_date <=', $to_date);
+		}
+
+		if (!empty($requestData['search']['value'])) {
+			$this->db->group_start();
+			$this->db->or_like('customer_bill.series', $requestData['search']['value']);
+			$this->db->or_like('customer_bill.order_id', $requestData['search']['value']);
+			$this->db->or_like('customer_bill.billing_city', $requestData['search']['value']);
+			$this->db->or_like('users.name', $requestData['search']['value']);
+			$this->db->or_like('users.surname', $requestData['search']['value']);
+			$this->db->group_end();
+		}
+
+		$this->db->order_by('customer_bill.order_id', 'DESC');
+		if (isset($requestData['length']) && $requestData['length'] > 0) {
+			$this->db->limit($requestData['length'], $requestData['start']);
+		}
+		$query1 = $this->db->get();
+		$row = $query1->result_array();
+
+		$k = $requestData['start'] + 1;
+		$data = array();
+		foreach ($row as $key => $val) {
+			$mylink = base_url() . "administrator/order/view/" . md5($val['order_id']);
+			$detail = base_url() . "administrator/order/detail/" . md5($val['order_id']);
+			$nestedData = array();
+			$nestedData[] = $k;
+			$nestedData[] = $val['order_id'] . "<br><small class='text-muted'>" . $val['razorpay_payment_id'] . "</small>";
+			$nestedData[] = date('d/m/Y', strtotime($val['oreder_date']));
+			$nestedData[] = ucwords($val['name'] . " " . $val['surname']);
+			$nestedData[] = ucwords($val['billing_city']);
+			$nestedData[] = '₹' . number_format($val['final_total'], 2);
+
+			if($val['paid_status']==1)
+			{
 				$nestedData[] = '<label class="badge badge-success">Paid</label>';
 			}else{
 				$nestedData[] = '<label class="badge badge-danger">Failed</label>';
-
 			}
-			$nestedData[] = '<div class="action-btn-group"><a href="'.$mylink.'" target="_blank" class="btn btn-sm btn-outline-primary btn-action-icon" title="Print Invoice" data-toggle="tooltip"><i class="fa fa-print"></i></a><a href="'.$detail.'" class="btn btn-sm btn-outline-info btn-action-icon" title="View Order Details" data-toggle="tooltip"><i class="fa fa-eye"></i></a></div>';            
-            $data[] = $nestedData;
-            $k++  ; 			
-        }
-        $json_data = array(
-            "draw"            =>intval($requestData['draw']),  
-            "recordsTotal"    => intval( $totalData ),  
-            "recordsFiltered" => intval( $totalFiltered ), 
-            "data"            => $data   
-            );
-        echo json_encode($json_data);  // send data as json format 
+			$nestedData[] = '<div class="action-btn-group"><a href="' . $mylink . '" target="_blank" class="btn btn-sm btn-outline-primary btn-action-icon" title="Print Invoice" data-toggle="tooltip"><i class="fa fa-print"></i></a><a href="' . $detail . '" class="btn btn-sm btn-outline-info btn-action-icon" title="View Order Details" data-toggle="tooltip"><i class="fa fa-eye"></i></a></div>';
+			$data[] = $nestedData;
+			$k++;
+		}
+
+		$json_data = array(
+			"draw"            => intval($requestData['draw']),
+			"recordsTotal"    => intval($totalData),
+			"recordsFiltered" => intval($totalFiltered),
+			"data"            => $data
+		);
+		echo json_encode($json_data);
 	} 
 	public function view($OrderID)
 	{

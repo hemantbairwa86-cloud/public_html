@@ -28,6 +28,107 @@
           </div>
         </div>
 
+        <!-- Top 5 Executive KPI Summary Cards -->
+        <div class="row mb-4">
+          <!-- 1. Total Orders Card -->
+          <div class="col-lg-2-4 col-md-4 col-sm-6 mb-3">
+            <a href="<?php echo base_url(); ?>administrator/order" class="text-decoration-none">
+              <div class="dash-kpi-card p-3 bg-white" style="border-radius: 14px; border: 1px solid #e2ece6; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.25s ease;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="stat-icon-wrap d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #179957 0%, #184d47 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(23, 153, 87, 0.25);">
+                    <i class="fa fa-shopping-cart" style="font-size: 1.15rem;"></i>
+                  </div>
+                  <span class="badge font-weight-bold" style="color: #179957; background: #e8f8f0; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">Orders</span>
+                </div>
+                <h3 class="counter-count font-weight-bold mb-0" style="color: #184d47; font-size: 1.7rem; font-family: 'Inter', sans-serif; background: none; width: auto; height: auto; line-height: 1; border-radius: 0; display: block; text-align: left; margin: 8px 0 2px 0;"><?php echo $total_orders; ?></h3>
+                <p class="font-weight-bold mb-1" style="font-size: 0.92rem; color: #2d3748 !important;">Total Orders</p>
+                <small class="text-muted d-block font-weight-semibold" style="font-size: 0.76rem;">₹<?php echo number_format($total_sales_amount, 2); ?> Lifetime Sales</small>
+              </div>
+            </a>
+          </div>
+
+          <!-- 2. Today's Sales Card -->
+          <div class="col-lg-2-4 col-md-4 col-sm-6 mb-3">
+            <a href="<?php echo base_url(); ?>administrator/report" class="text-decoration-none">
+              <div class="dash-kpi-card p-3 bg-white" style="border-radius: 14px; border: 1px solid #e2ece6; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.25s ease;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="stat-icon-wrap d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #00b894 0%, #006266 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(0, 184, 148, 0.25);">
+                    <i class="fa fa-line-chart" style="font-size: 1.15rem;"></i>
+                  </div>
+                  <span class="badge font-weight-bold" style="color: #00b894; background: #e6f9f5; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">Today</span>
+                </div>
+                <h3 class="font-weight-bold mb-0" style="color: #006266; font-size: 1.35rem; font-family: 'Inter', sans-serif; line-height: 1.2; margin: 8px 0 2px 0;">₹<?php echo number_format($todays_sales_amount, 2); ?></h3>
+                <p class="font-weight-bold mb-1" style="font-size: 0.92rem; color: #2d3748 !important;">Today's Sales</p>
+                <small class="text-muted d-block font-weight-semibold" style="font-size: 0.76rem;"><?php echo $todays_orders_count; ?> Orders Today</small>
+              </div>
+            </a>
+          </div>
+
+          <!-- 3. Total Products Card -->
+          <div class="col-lg-2-4 col-md-4 col-sm-6 mb-3">
+            <a href="<?php echo base_url(); ?>administrator/product" class="text-decoration-none">
+              <div class="dash-kpi-card p-3 bg-white" style="border-radius: 14px; border: 1px solid #e2ece6; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.25s ease;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="stat-icon-wrap d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0984e3 0%, #184d47 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(9, 132, 227, 0.25);">
+                    <i class="fa fa-cubes" style="font-size: 1.15rem;"></i>
+                  </div>
+                  <span class="badge font-weight-bold" style="color: #0984e3; background: #ebf5ff; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">Catalog</span>
+                </div>
+                <h3 class="counter-count font-weight-bold mb-0" style="color: #184d47; font-size: 1.7rem; font-family: 'Inter', sans-serif; background: none; width: auto; height: auto; line-height: 1; border-radius: 0; display: block; text-align: left; margin: 8px 0 2px 0;"><?php echo $total_products; ?></h3>
+                <p class="font-weight-bold mb-1" style="font-size: 0.92rem; color: #2d3748 !important;">Total Products</p>
+                <small class="text-muted d-block font-weight-semibold" style="font-size: 0.76rem;">Active Store Items</small>
+              </div>
+            </a>
+          </div>
+
+          <!-- 4. Pending Reviews Card -->
+          <div class="col-lg-2-4 col-md-4 col-sm-6 mb-3">
+            <a href="<?php echo base_url(); ?>administrator/rating" class="text-decoration-none">
+              <div class="dash-kpi-card p-3 bg-white" style="border-radius: 14px; border: 1px solid #f6e0b5; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.25s ease;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="stat-icon-wrap d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #f39c12 0%, #d35400 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(243, 156, 18, 0.25);">
+                    <i class="fa fa-star" style="font-size: 1.15rem;"></i>
+                  </div>
+                  <span class="badge font-weight-bold" style="color: #d35400; background: #fff8eb; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">Pending</span>
+                </div>
+                <h3 class="counter-count font-weight-bold mb-0" style="color: #d35400; font-size: 1.7rem; font-family: 'Inter', sans-serif; background: none; width: auto; height: auto; line-height: 1; border-radius: 0; display: block; text-align: left; margin: 8px 0 2px 0;"><?php echo $total_pending_product_rating; ?></h3>
+                <p class="font-weight-bold mb-1" style="font-size: 0.92rem; color: #2d3748 !important;">Pending Reviews</p>
+                <small class="text-muted d-block font-weight-semibold" style="font-size: 0.76rem;">Awaiting Admin Action</small>
+              </div>
+            </a>
+          </div>
+
+          <!-- 5. Total Customers Card -->
+          <div class="col-lg-2-4 col-md-4 col-sm-6 mb-3">
+            <a href="<?php echo base_url(); ?>administrator/customer" class="text-decoration-none">
+              <div class="dash-kpi-card p-3 bg-white" style="border-radius: 14px; border: 1px solid #e2ece6; box-shadow: 0 4px 15px rgba(0,0,0,0.04); transition: all 0.25s ease;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="stat-icon-wrap d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #6c5ce7 0%, #341f97 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);">
+                    <i class="fa fa-users" style="font-size: 1.15rem;"></i>
+                  </div>
+                  <span class="badge font-weight-bold" style="color: #6c5ce7; background: #f3f0ff; font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">Users</span>
+                </div>
+                <h3 class="counter-count font-weight-bold mb-0" style="color: #341f97; font-size: 1.7rem; font-family: 'Inter', sans-serif; background: none; width: auto; height: auto; line-height: 1; border-radius: 0; display: block; text-align: left; margin: 8px 0 2px 0;"><?php echo $total_customers; ?></h3>
+                <p class="font-weight-bold mb-1" style="font-size: 0.92rem; color: #2d3748 !important;">Total Customers</p>
+                <small class="text-muted d-block font-weight-semibold" style="font-size: 0.76rem;">Registered Accounts</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <style>
+          @media (min-width: 992px) {
+            .col-lg-2-4 {
+              flex: 0 0 20%;
+              max-width: 20%;
+            }
+          }
+          .dash-kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.09) !important;
+          }
+        </style>
+
         <!-- Category Metric Stat Widgets -->
         <div class="row mb-4">
           <?php 
