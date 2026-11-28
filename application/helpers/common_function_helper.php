@@ -781,5 +781,198 @@ function getFirmDetails()
 	return $res;
 }	
 
+function SliderSettings()
+{
+    $ci = &get_instance();
+    if (!$ci->db->table_exists('slider_settings')) {
+        $ci->db->query("CREATE TABLE IF NOT EXISTS `slider_settings` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `title_font_family` varchar(100) DEFAULT 'Playfair Display',
+          `title_font_size` varchar(50) DEFAULT '44px',
+          `subtitle_font_family` varchar(100) DEFAULT 'Inter',
+          `subtitle_font_size` varchar(50) DEFAULT '22px',
+          `desc_font_size` varchar(50) DEFAULT '15px',
+          `updated_at` datetime DEFAULT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");
+        $ci->db->query("INSERT INTO `slider_settings` (`title_font_family`, `title_font_size`, `subtitle_font_family`, `subtitle_font_size`, `desc_font_size`, `updated_at`) VALUES ('Playfair Display', '44px', 'Inter', '22px', '15px', NOW());");
+    }
+
+    $res = $ci->db->from('slider_settings')->get()->row_array();
+    if (empty($res)) {
+        $ci->db->query("INSERT INTO `slider_settings` (`title_font_family`, `title_font_size`, `subtitle_font_family`, `subtitle_font_size`, `desc_font_size`, `updated_at`) VALUES ('Playfair Display', '44px', 'Inter', '22px', '15px', NOW());");
+        $res = array(
+            'title_font_family' => 'Playfair Display',
+            'title_font_size'   => '44px',
+            'subtitle_font_family' => 'Inter',
+            'subtitle_font_size'   => '22px',
+            'desc_font_size'       => '15px'
+        );
+    }
+    return $res;
+}
+
+function ManufacturingSectionDetails()
+{
+    $ci = &get_instance();
+    if (!$ci->db->table_exists('manufacturing_section')) {
+        $ci->db->query("CREATE TABLE IF NOT EXISTS `manufacturing_section` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `badge_title` varchar(255) DEFAULT '100% Herbal Products & Private Label Manufacturer',
+          `main_heading` varchar(255) DEFAULT 'Third Party & Custom Product Manufacturing',
+          `sub_heading` varchar(255) DEFAULT 'Trusted Manufacturer of High-Quality Ayurvedic & Herbal Products Across India',
+          `content_p1` text,
+          `content_p2` text,
+          `image` varchar(255) DEFAULT 'third-party.jpg',
+          `badge_left_title` varchar(100) DEFAULT 'GMP Certified',
+          `badge_left_sub` varchar(100) DEFAULT '100% Quality Assured',
+          `badge_right_title` varchar(100) DEFAULT '35+ Years Trust',
+          `badge_right_sub` varchar(100) DEFAULT 'Established 1987',
+          `stat1_val` varchar(50) DEFAULT '500+',
+          `stat1_label` varchar(100) DEFAULT 'Satisfied Clients',
+          `stat2_val` varchar(50) DEFAULT '200+',
+          `stat2_label` varchar(100) DEFAULT 'Herbal Formulations',
+          `stat3_val` varchar(50) DEFAULT '35+',
+          `stat3_label` varchar(100) DEFAULT 'Years of Trust',
+          `stat4_val` varchar(50) DEFAULT '100%',
+          `stat4_label` varchar(100) DEFAULT 'GMP Quality',
+          `pillar1_title` varchar(150) DEFAULT 'FDA Approved Formulations',
+          `pillar1_desc` varchar(255) DEFAULT 'Complying with strict allopathic protocols, toxicity & stability studies.',
+          `pillar2_title` varchar(150) DEFAULT 'Scientific R&D Excellence',
+          `pillar2_desc` varchar(255) DEFAULT 'Average 6 to 8 years of research & hospital clinical trials per product.',
+          `pillar3_title` varchar(150) DEFAULT 'Swadeshi & Natural Pillars',
+          `pillar3_desc` varchar(255) DEFAULT 'Supporting Atmanirbhar Bharat with 100% pure herbal ingredients.',
+          `pillar4_title` varchar(150) DEFAULT 'Turnkey Entrepreneurship',
+          `pillar4_desc` varchar(255) DEFAULT 'One-stop contract manufacturing partner for new & growing brands.',
+          `status` tinyint(1) DEFAULT 1,
+          `updated_at` datetime DEFAULT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");
+
+        $ci->db->query("INSERT INTO `manufacturing_section` (`id`, `badge_title`, `main_heading`, `sub_heading`, `content_p1`, `image`, `status`, `updated_at`) VALUES (1, '100% Herbal Products & Private Label Manufacturer', 'Third Party & Custom Product Manufacturing', 'Trusted Manufacturer of High-Quality Ayurvedic & Herbal Products Across India', 'We, Venus Products (Established 1987), are a leading GMP Certified Sole Proprietorship firm instrumental in manufacturing and wholesaling a comprehensive assortment of Herbal Hair Products, Ayurvedic Syrups, Tablets, Churans, and ointments across India and international markets.', 'third-party.jpg', 1, NOW());");
+    }
+
+    $res = $ci->db->from('manufacturing_section')->where('id', 1)->get()->row_array();
+    if (empty($res)) {
+        $ci->db->query("INSERT INTO `manufacturing_section` (`id`, `badge_title`, `main_heading`, `sub_heading`, `content_p1`, `image`, `status`, `updated_at`) VALUES (1, '100% Herbal Products & Private Label Manufacturer', 'Third Party & Custom Product Manufacturing', 'Trusted Manufacturer of High-Quality Ayurvedic & Herbal Products Across India', 'We, Venus Products (Established 1987), are a leading GMP Certified Sole Proprietorship firm instrumental in manufacturing and wholesaling a comprehensive assortment of Herbal Hair Products, Ayurvedic Syrups, Tablets, Churans, and ointments across India and international markets.', 'third-party.jpg', 1, NOW());");
+        $res = $ci->db->from('manufacturing_section')->where('id', 1)->get()->row_array();
+    }
+    return $res;
+}
+
+function SpecialComboOffers()
+{
+    $ci = &get_instance();
+    // Try fetching products to form dynamic real combos
+    $all_products = $ci->db->select('p.*, c.slug as cate_slug')
+                           ->from('product p')
+                           ->join('category c', 'c.id=p.collectiontype', 'LEFT')
+                           ->where('p.isdelete', '0')
+                           ->where('p.status', '1')
+                           ->limit(6)
+                           ->get()
+                           ->result_array();
+
+    $combos = array();
+    if (!empty($all_products) && count($all_products) >= 2) {
+        $combo_names = array(
+            'KesaCare & Vitality Combo',
+            'Digestive Health Pack',
+            'Family Wellness Pack',
+            'Herbal Beauty & Health Duo'
+        );
+
+        for ($i = 0; $i < count($all_products); $i += 2) {
+            if (isset($all_products[$i+1])) {
+                $p1 = $all_products[$i];
+                $p2 = $all_products[$i+1];
+
+                $img1_rec = $ci->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p1['id']), 'ASC');
+                $img2_rec = $ci->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p2['id']), 'ASC');
+                
+                $img1 = !empty($img1_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img1_rec[0]['image_name'] : base_url().'assest/frontend/images/products/product-image-1-1.jpg';
+                $img2 = !empty($img2_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img2_rec[0]['image_name'] : base_url().'assest/frontend/images/products/product-image-2-1.jpg';
+
+                $price1_rec = $ci->Crud_Model->getDatafromtablewhere('product_price', array('product_id' => $p1['id']), 'ASC');
+                $price2_rec = $ci->Crud_Model->getDatafromtablewhere('product_price', array('product_id' => $p2['id']), 'ASC');
+
+                $price1 = (!empty($price1_rec[0]['new_price']) && (float)$price1_rec[0]['new_price'] > 0) ? (float)$price1_rec[0]['new_price'] : 200;
+                $price2 = (!empty($price2_rec[0]['new_price']) && (float)$price2_rec[0]['new_price'] > 0) ? (float)$price2_rec[0]['new_price'] : 200;
+
+                $raw_old1 = (!empty($price1_rec[0]['old_price'])) ? (float)$price1_rec[0]['old_price'] : 0;
+                $raw_old2 = (!empty($price2_rec[0]['old_price'])) ? (float)$price2_rec[0]['old_price'] : 0;
+
+                $old1 = ($raw_old1 > $price1) ? $raw_old1 : round($price1 * 1.25);
+                $old2 = ($raw_old2 > $price2) ? $raw_old2 : round($price2 * 1.25);
+
+                $combo_new = round(($price1 + $price2) * 0.85); // 15% Special Combo Discount
+                $combo_old = round($old1 + $old2);
+                if ($combo_old <= $combo_new) {
+                    $combo_old = round($combo_new * 1.25);
+                }
+                $save = $combo_old - $combo_new;
+
+                $c_name_idx = count($combos);
+                $custom_name = isset($combo_names[$c_name_idx]) ? $combo_names[$c_name_idx] : (trim($p1['name']) . ' & ' . trim($p2['name']) . ' Combo');
+
+                $combos[] = array(
+                    'id' => $p1['id'],
+                    'title' => $custom_name,
+                    'subtitle' => trim($p1['name']) . ' + ' . trim($p2['name']),
+                    'price' => $combo_new,
+                    'old_price' => $combo_old,
+                    'save_amount' => $save,
+                    'img1' => $img1,
+                    'img2' => $img2,
+                    'prod1_url' => base_url().'product/'.$p1['cate_slug'].'/'.$p1['slug'],
+                    'prod2_url' => base_url().'product/'.$p2['cate_slug'].'/'.$p2['slug']
+                );
+            }
+        }
+    }
+
+    if (empty($combos)) {
+        // Fallback default combo cards matching reference screenshot
+        $combos = array(
+            array(
+                'id' => 1,
+                'title' => 'KesaCare Hair Care Combo',
+                'subtitle' => 'Kesavin Hair Oil + Fenil Herbal Shampoo',
+                'price' => 399,
+                'old_price' => 480,
+                'save_amount' => 81,
+                'img1' => base_url().'assest/frontend/images/products/product-image-1-1.jpg',
+                'img2' => base_url().'assest/frontend/images/products/product-image-2-1.jpg',
+                'prod1_url' => base_url().'our-products',
+                'prod2_url' => base_url().'our-products'
+            ),
+            array(
+                'id' => 2,
+                'title' => 'Digestive Care Wellness Pack',
+                'subtitle' => 'Pruthvi Churna + Venuliv Syrup',
+                'price' => 360,
+                'old_price' => 440,
+                'save_amount' => 80,
+                'img1' => base_url().'assest/frontend/images/products/product-image-3-1.jpg',
+                'img2' => base_url().'assest/frontend/images/products/product-image-4-1.jpg',
+                'prod1_url' => base_url().'our-products',
+                'prod2_url' => base_url().'our-products'
+            ),
+            array(
+                'id' => 3,
+                'title' => 'Family Wellness Essential Combo',
+                'subtitle' => 'Venutone Syrup + Venugesic Gel',
+                'price' => 350,
+                'old_price' => 430,
+                'save_amount' => 80,
+                'img1' => base_url().'assest/frontend/images/products/product-image-5-1.jpg',
+                'img2' => base_url().'assest/frontend/images/products/product-image-6-1.jpg',
+                'prod1_url' => base_url().'our-products',
+                'prod2_url' => base_url().'our-products'
+            )
+        );
+    }
+    return $combos;
+}
 
 ?>

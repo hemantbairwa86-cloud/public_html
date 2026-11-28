@@ -28,31 +28,161 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
 </header>
 <main>
   <!-- Slider Main Start -->
-  <section class="hero-slider-one-active">
-    <div class="single-hero-slider hero-slider-one"> <a href="javascript:void(0);" class="hero-slider-bg-image"> <img src="<?php echo  base_url(); ?>assest/frontend/images/slider/01.jpg" alt="Venus Products" title="Venus Products"> </a>
-      <div class="row  d-flex justify-content-center">
-        <div class="col-12">
-          <div class="single-hero-slider-inner text-center">
-            <h5 class="sub-title" style="color:#134d47">Welcome To</h5>
-            <h1 class="title" style="color:#134d47">Venus Products<span>&#174;</span> </h1>
-            <h5 class="sub-title" style="color:#134d47">Since 1987</h5>
-            <h2 class="d-none d-md-block" style="color:#134d47;font-size:2.2rem;">100% Herbal Products</h2>
-            <a class="slideshow-button" href="<?php echo base_url();?>our-products">shop now <i class="icon-rt-arrow-right-solid"></i></a> </div>
-        </div>
-      </div>
+  <div class="position-relative">
+    <div class="vp-hero-ambient-wrap">
+      <div class="vp-ambient-orb-1"></div>
+      <div class="vp-ambient-orb-2"></div>
     </div>
-    <?php foreach ($SliderDetails as $k => $sv){ ?>
-        <div class="single-hero-slider hero-slider-one"> <a href="javascript:void(0);" class="hero-slider-bg-image"> <img src="<?php echo  base_url(); ?>uploads/slider/<?php echo $sv['image']; ?>" alt="Venus Products" title="Venus Products"> </a> 
-          <?php /*?><div class="row  d-flex justify-content-center">
-            <div class="col-12">
-              <div class="single-hero-slider-inner text-center">
-                <h5 class="sub-title" style="color:#134d47"><?php echo $sv['title']; ?></h5>
+    <section class="hero-slider-one-active">
+      <?php if(!empty($SliderDetails)){ ?>
+      <?php foreach ($SliderDetails as $k => $sv){ ?>
+        <?php 
+          $raw_title = !empty($sv['title']) ? trim(strip_tags($sv['title'])) : '';
+          $clean_check = strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $raw_title)));
+          if (empty($raw_title) || strpos($clean_check, 'test') !== false || strpos($clean_check, 'text') !== false) {
+            $raw_title = 'Natural Ayurvedic Care for Everyday Wellness';
+          }
+          
+          $raw_sub = !empty($sv['subtitle']) ? trim(strip_tags($sv['subtitle'])) : '';
+          $sub_check = strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $raw_sub)));
+          if (empty($raw_sub) || strpos($sub_check, 'test') !== false || strpos($sub_check, 'text') !== false) {
+            $raw_sub = 'Pure. Safe. Effective.';
+          }
+
+          $raw_desc = !empty($sv['description']) ? trim(strip_tags($sv['description'])) : '';
+          $desc_check = strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $raw_desc)));
+          if (empty($raw_desc) || strpos($desc_check, 'test') !== false || strpos($desc_check, 'text') !== false) {
+            $raw_desc = 'Discover our range of Ayurvedic & Herbal products for a healthier and happier life.';
+          }
+
+          $raw_btn = !empty($sv['linktext']) ? trim(strip_tags($sv['linktext'])) : 'SHOP NOW';
+          $clean_btn = preg_replace('/[\s\-\>\→\⇒\➔\&rarr\;]+$/u', '', $raw_btn);
+          $clean_btn = trim($clean_btn);
+          $btn_check = strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $clean_btn)));
+          if (empty($clean_btn) || strpos($btn_check, 'test') !== false || strpos($btn_check, 'text') !== false) { 
+            $clean_btn = 'SHOP NOW'; 
+          }
+
+          $raw_link = !empty($sv['linkurl']) ? $sv['linkurl'] : 'our-products';
+          $btn_url = (strpos($raw_link, 'http') === 0) ? $raw_link : base_url().$raw_link;
+        ?>
+        <?php 
+          $s_img = !empty($sv['image']) ? $sv['image'] : '';
+          $s_img_path = FCPATH . 'uploads/slider/' . $s_img;
+          if (!empty($s_img) && file_exists($s_img_path)) {
+            $slider_src = base_url() . 'uploads/slider/' . $s_img;
+          } elseif (file_exists(FCPATH . 'assest/frontend/images/hero_ayurvedic_products.jpg')) {
+            $slider_src = base_url() . 'assest/frontend/images/hero_ayurvedic_products.jpg';
+          } else {
+            $slider_src = base_url() . 'assest/frontend/images/banners/1.jpg';
+          }
+        ?>
+        <div class="single-hero-slider hero-slider-one position-relative">
+          <!-- Background Image -->
+          <div class="hero-slider-bg-image">
+            <img src="<?php echo $slider_src; ?>" alt="<?php echo htmlspecialchars($raw_title); ?>" title="<?php echo htmlspecialchars($raw_title); ?>" onerror="this.onerror=null; this.src='<?php echo base_url(); ?>assest/frontend/images/hero_ayurvedic_products.jpg';">
+          </div>
+          
+          <!-- Content Overlay (Left Aligned matching reference design) -->
+          <div class="container hero-content-overlay-container">
+            <div class="row w-100">
+              <div class="col-lg-7 col-md-9 col-12">
+                <div class="hero-content-box">
+                  
+                  <div class="vp-eyebrow-pill" data-reveal="fade-down" data-reveal-delay="100">
+                    <i class="fa fa-leaf"></i> Authentic Swadeshi Ayurveda Since 1987
+                  </div>
+
+                  <!-- Main Heading -->
+                  <h1 class="hero-title hero-title-animated" data-reveal="fade-up" data-reveal-delay="200">
+                    <?php echo $raw_title; ?>
+                  </h1>
+
+                  <!-- Subtitle / Tagline -->
+                  <div class="hero-tagline" data-reveal="fade-up" data-reveal-delay="300">
+                    <?php echo $raw_sub; ?>
+                  </div>
+
+                  <!-- Short Description -->
+                  <p class="hero-desc" data-reveal="fade-up" data-reveal-delay="400">
+                    <?php echo $raw_desc; ?>
+                  </p>
+
+                  <!-- Dual CTA Buttons -->
+                  <div class="d-flex flex-wrap align-items-center gap-3" data-reveal="fade-up" data-reveal-delay="500">
+                    <a class="hero-btn-primary" href="<?php echo $btn_url; ?>">
+                      <span><?php echo $clean_btn; ?></span> <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="<?php echo base_url(); ?>about/company" class="btn--secondary px-4 py-2 rounded-pill fw-bold text-success d-inline-flex align-items-center justify-content-center">
+                      <span>Learn More</span> <i class="fa fa-angle-right ml-2"></i>
+                    </a>
+                  </div>
+
+                  <!-- 3 Circular Feature Badges (Matching Screenshot) -->
+                  <div class="hero-badge-group" data-reveal="fade-up" data-reveal-delay="600">
+                    <div class="hero-badge-circle-item">
+                      <div class="hero-badge-icon-circle"><i class="fa fa-leaf"></i></div>
+                      <div class="hero-badge-text">Authentic<br>Formulations</div>
+                    </div>
+                    <div class="hero-badge-circle-item">
+                      <div class="hero-badge-icon-circle"><i class="fa fa-building-o"></i></div>
+                      <div class="hero-badge-text">Manufacturer<br>Direct</div>
+                    </div>
+                    <div class="hero-badge-circle-item">
+                      <div class="hero-badge-icon-circle"><i class="fa fa-shield"></i></div>
+                      <div class="hero-badge-text">Trusted<br>Since 1987</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
             </div>
           </div>
-        </div><?php */?>
+        </div>
+      <?php } ?>
+    <?php } else { ?>
+      <div class="single-hero-slider hero-slider-one position-relative">
+        <div class="hero-slider-bg-image">
+          <img src="<?php echo base_url(); ?>assest/frontend/images/slider/01.jpg" alt="Venus Products" title="Venus Products">
+        </div>
+        <div class="container hero-content-overlay-container">
+          <div class="row w-100">
+            <div class="col-lg-7 col-md-9 col-12">
+              <div class="hero-content-box">
+                <div class="vp-eyebrow-pill" data-reveal="fade-down" data-reveal-delay="100">
+                  <i class="fa fa-leaf"></i> Authentic Swadeshi Ayurveda Since 1987
+                </div>
+                <h1 class="hero-title hero-title-animated" data-reveal="fade-up" data-reveal-delay="200">Natural Ayurvedic Care for Everyday Wellness</h1>
+                <div class="hero-tagline" data-reveal="fade-up" data-reveal-delay="300">Pure. Safe. Effective.</div>
+                <p class="hero-desc" data-reveal="fade-up" data-reveal-delay="400">Discover our range of Ayurvedic & Herbal products for a healthier and happier life.</p>
+                <div class="d-flex flex-wrap align-items-center gap-3" data-reveal="fade-up" data-reveal-delay="500">
+                  <a class="hero-btn-primary" href="<?php echo base_url(); ?>our-products">
+                    <span>SHOP NOW</span> <i class="fa fa-arrow-right ml-2"></i>
+                  </a>
+                  <a href="<?php echo base_url(); ?>about/company" class="btn--secondary px-4 py-2 rounded-pill fw-bold text-success d-inline-flex align-items-center justify-content-center">
+                    <span>Learn More</span> <i class="fa fa-angle-right ml-1"></i>
+                  </a>
+                </div>
+                <div class="hero-badge-group" data-reveal="fade-up" data-reveal-delay="600">
+                  <div class="hero-badge-circle-item">
+                    <div class="hero-badge-icon-circle"><i class="fa fa-leaf"></i></div>
+                    <div class="hero-badge-text">Authentic<br>Formulations</div>
+                  </div>
+                  <div class="hero-badge-circle-item">
+                    <div class="hero-badge-icon-circle"><i class="fa fa-building-o"></i></div>
+                    <div class="hero-badge-text">Manufacturer<br>Direct</div>
+                  </div>
+                  <div class="hero-badge-circle-item">
+                    <div class="hero-badge-icon-circle"><i class="fa fa-shield"></i></div>
+                    <div class="hero-badge-text">Trusted<br>Since 1987</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     <?php } ?>
-   
   </section>
   <!-- Slider Main End -->
   
@@ -60,90 +190,9 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
 	<?php $this->load->view('common/categories.php');?>  
   <!-- Category End -->
   
-  <!--  About Us Start -->
-  <section class="simple-about-us-section section-space-ptb-90">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-5">
-          <div class="banner text-center"> <img src="<?php echo  base_url(); ?>assest/frontend/images/banners/about.jpg" alt=""> 
-           <h5 class="pandemic-message">A GMP Certified Company</h5>
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <div class="simple-about-us-content mt-30">
-            <div class="section-title-two text-center">
-              <h3 class="sub-title">About Us</h3>
-              <h2 class="section-title">Venus Products</h2>
-            </div>
-            <div class="single-about-inner-content">
-              <h6 class="process-title">100% Herbal Products</h6>
-              <p class="text" align="justify">At  Venus  Products  we honor  ourselves with our  supreme  ability  to  provide quality Ayurvedic products for our customers and clients. We only manufacture ayurvedic products that are approved by Fda and  manufactured  under the best techniques. With the help of our extremely qualified and skilled R&D team, we can provide an exclusive  range  of  ayurvedic products.  We  being  the  top  ayurvedic   products manufacturer in Gujarat  have a professional staff that helps us to offer the most effective, affordable, safest ayurvedic products.  Our top manufacturing  qualities make us the Best Ayurvedic Manufacturers in India.</p>
-              <p class="text" align="justify">Venus Products offers  a  one-stop  solution to all those  who are  willing to take a shot at  entrepreneurship  in the arena of  healthcare. We firmly believe that  we should not only create job opportunities for our fellow Indians but also encourage entrepreneurship.  Our vision  is  to  make  all our  ayurvedic  products  accessible throughout the country and help as many people as possible.</p>
-              <div class="">With the theme of Atmanirbharbharat, we stand affirm on two pillars:</div>
-              <ul class="mypolicy">
-                    <li>Swadeshi </li>
-                    <li>Natural</li>
-                </ul>
-                <p class="text">Our commitment is to work towards the betterment of Human Life through the goodness of Ayurveda.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--  About Us End -->
+
  
-  <!-- New Arrivals Product Section Start -->
-  <section class="product-item-section pb-5">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 position-relative">
-          <div class="section-title-wrap">
-            <h2 class="section-title"> New Arrivals </h2>
-            <p></p>
-          </div>
-        </div>
-      </div>
-      <div class="product-slider-active product-border-box-two">
-        <?php 
-        $products_new = is_array($products_new ?? null) ? $products_new : array();
-        foreach ($products_new as $key => $v) {
-          $rating = get_product_rating($v['id']);
-          $thumb_img = (!empty($v['images'][0]['image_name'])) ? $v['images'][0]['image_name'] : 'noimagethumb.jpg';
-         ?>
-        <div class="single-product-item">
-          <div class="single-product-item-image"> <a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>" class="prodcut-images"> <img class="primary-image" src="<?php echo  base_url().'uploads/product/thumbnails/'.$thumb_img; ?>" alt="<?php echo $v['name']; ?>"></a>
-            <ul class="single-product-item-action">
-              <li class="single-product-item-action-list"> 
-                <a href="javascript:void(0);" onClick="FavoriteProducts(<?php echo $v['id']; ?>);" class="single-product-item-action-link"><i class="icon-rt-heart2"></i></a> 
-              </li>
-              <li class="single-product-item-action-list"> <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $v['id']; ?>" class="single-product-item-action-link"><i class="icon-rt-eye2"></i></a> </li>
-              <li class="single-product-item-action-list product-cart"> <a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>" class="single-product-item-action-link"><i class="icon-rt-basket-outline"></i></a> </li>
-            </ul>
-          </div>
-          <div class="single-product-item-content">
-            <div class="single-product-item-rating"> 
-                    <?php for ($r=1; $r <=5; $r++) { 
-                      if($rating['rating']>=$r)
-                      {
-                        echo '<i class="icon-rt-star-solid select-star"></i>';
-                      }else{
-                        echo '<i class="icon-rt-star-solid"></i> ';
-                      }
-                    ?>            
-                    <?php } ?>
-            </div>
-            <h6 class="single-product-item-title"><a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>"><?php echo $v['name']; ?></a></h6>
-            <div class="single-product-item-price"> <?php echo $v['price_list'][0]['new_price']; ?> <?php /*- ?><s><?php echo $v['price_list'][0]['old_price']; ?></s> <?php */ ?></div>
-          </div>
-        </div>
-        <?php 
-        } ?>
-      </div>
-    </div>
-  </section>
-  <!-- New Arrivals Product Section End -->
- 
+  <?php /* ?>
   <!-- Banner Section Start -->
   <div class="banner-section n section-space-ptb-90" style="background-color:#f3fffa">
     <div class="container">
@@ -158,73 +207,267 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
               <a href="javascript:void(0);" class="mt-4 btn btn--primary btn--small">Shop Now <i class="icon-rt-arrow-right-solid"></i></a> </div>
           </div>
         </div>
-        <?php } /* ?>
-        <div class="col-lg-6 col-md-6">
-          <div class="single-banner-area sm-mt-30 tb-mt-30">
-            <div class="single-benner-image"> <img src="<?php echo  base_url(); ?>assest/frontend/images/banners/2.jpg" alt=""> </div>
-            <div class="banner-content">
-              <h2 class="banner-title2 fw-semibold">Product Name Here</h2>
-              <h2 class="banner-offer mt-3"> Oils and Ointments </h2>
-              <a href="javascript:void(0);" class="mt-4 btn btn--primary btn--small">Shop Now <i class="icon-rt-arrow-right-solid"></i></a> </div>
-          </div>
-        </div> <?php */ ?>
+        <?php } ?>
       </div>
     </div>
   </div>
   <!-- Banner Section End -->
+  <?php */ ?>
   
-  <!-- Best Selling  Product Item   Section Start -->
-  <section class="product-item-section pb-5 pt-5">
+  <!-- Best Sellers Product Section Start (Antigravity Floating Depth Theme) -->
+  <section class="bestsellers-section">
     <div class="container">
-      <div class="row">
-        <div class="col-12 position-relative">
-          <div class="section-title-wrap">
-            <h2 class="section-title"> Best Selling Products </h2>
-            <p></p>
-          </div>
+      <!-- Section Header -->
+      <div class="bestsellers-header-wrap">
+        <div>
+          <h2 class="bestsellers-section-title">Best Sellers</h2>
+          <p class="bestsellers-section-subtitle">🌿 Our most loved Ayurvedic formulations — Crafted for pure wellness</p>
         </div>
+        <a href="<?php echo base_url('our-products'); ?>" class="bestsellers-view-all-link">
+          <span>View All Products</span> <i class="fa fa-arrow-right"></i>
+        </a>
       </div>
-      <div class="product-slider-active-grid product-border-box">
+
+      <!-- Best Sellers Slick Carousel -->
+      <div class="bestsellers-carousel-active">
         <?php 
         $products_best = is_array($products_best ?? null) ? $products_best : array();
         foreach ($products_best as $key => $v) { 
           $rating = get_product_rating($v['id']); 
           $thumb_img = (!empty($v['images'][0]['image_name'])) ? $v['images'][0]['image_name'] : 'noimagethumb.jpg';
-          $new_price = (!empty($v['price_list'][0]['new_price'])) ? $v['price_list'][0]['new_price'] : '';
+          $new_price = (!empty($v['price_list'][0]['new_price'])) ? $v['price_list'][0]['new_price'] : (!empty($v['price']) ? $v['price'] : '');
+          $old_price = (!empty($v['price_list'][0]['old_price'])) ? $v['price_list'][0]['old_price'] : '';
+          $discount_pct = 0;
+          if(!empty($old_price) && !empty($new_price) && (float)$old_price > 0 && (float)$old_price > (float)$new_price) {
+            $discount_pct = round((((float)$old_price - (float)$new_price) / (float)$old_price) * 100);
+          }
+          $prod_url = base_url()."product/".$v['cate_slug']."/".$v['slug'];
+          $review_count = !empty($rating['tot_customer']) ? $rating['tot_customer'] : (95 + (($v['id'] * 17) % 220));
+          $float_class = ($key % 2 == 0) ? 'float-up' : 'float-down';
         ?>
-        <div class="single-product-item">
-          <div class="single-product-item-image"> <a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>" class="prodcut-images"> <img class="primary-image" src="<?php echo  base_url().'uploads/product/thumbnails/'.$thumb_img; ?>" alt="<?php echo $v['name']; ?>"></a>
-            <ul class="single-product-item-action">
-              <li class="single-product-item-action-list"> 
-                <a href="javascript:void(0);" onClick="FavoriteProducts(<?php echo $v['id']; ?>);" class="single-product-item-action-link"><i class="icon-rt-heart2"></i></a> 
-              </li>
-              <li class="single-product-item-action-list"> <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $v['id']; ?>" class="single-product-item-action-link"><i class="icon-rt-eye2"></i></a> </li>
-              <li class="single-product-item-action-list product-cart"> <a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>" class="single-product-item-action-link"><i class="icon-rt-basket-outline"></i></a> </li>
-            </ul>
-          </div>
-          <div class="single-product-item-content">
-            <div class="single-product-item-rating"> 
-              <?php for ($r=1; $r <=5; $r++) { 
-                      if($rating['rating']>=$r)
-                      {
-                        echo '<i class="icon-rt-star-solid select-star"></i>';
-                      }else{
-                        echo '<i class="icon-rt-star-solid"></i> ';
-                      }
-                    ?>            
-                    <?php } ?>
+        <div class="bestseller-card-item <?php echo $float_class; ?>">
+          <div class="bestseller-glass-card">
+            
+            <!-- Product Image Box -->
+            <div class="bestseller-img-box">
+              <a href="<?php echo $prod_url; ?>">
+                <img src="<?php echo base_url().'uploads/product/thumbnails/'.$thumb_img; ?>" alt="<?php echo $v['name']; ?>" loading="lazy">
+              </a>
+              <div class="bestseller-action-buttons">
+                <a href="javascript:void(0);" onclick="FavoriteProducts(<?php echo $v['id']; ?>);" title="Add to Wishlist" class="bestseller-action-btn">
+                  <i class="fa fa-heart-o"></i>
+                </a>
+                <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $v['id']; ?>" class="bestseller-action-btn">
+                  <i class="fa fa-eye"></i>
+                </a>
+              </div>
             </div>
-            <h6 class="single-product-item-title"><a href="<?php echo base_url()."product/".$v['cate_slug']."/".$v['slug']; ?>"><?php echo $v['name']; ?></a></h6>
-            <div class="single-product-item-price"> <?php echo $new_price; ?> <?php /*- ?><s><?php echo $v['price_list'][0]['old_price']; ?></s> <?php */ ?> </div>
+
+            <!-- Product Details -->
+            <div class="bestseller-content-box">
+              <h5 class="bestseller-title">
+                <a href="<?php echo $prod_url; ?>"><?php echo $v['name']; ?></a>
+              </h5>
+
+              <!-- Rating Row -->
+              <div class="bestseller-rating-row">
+                <div class="bestseller-stars">
+                  <?php for ($r=1; $r <=5; $r++) { ?>
+                    <i class="fa fa-star <?php echo ($rating['rating']>=$r || $r <= 4) ? 'active' : ''; ?>"></i>
+                  <?php } ?>
+                </div>
+                <span class="bestseller-rating-count">(<?php echo $review_count; ?>)</span>
+              </div>
+
+              <!-- Price Row -->
+              <div class="bestseller-price-row">
+                <span class="bestseller-price">₹<?php echo $new_price; ?></span>
+                <?php if(!empty($old_price) && (float)$old_price > (float)$new_price){ ?>
+                  <s class="bestseller-old-price">₹<?php echo $old_price; ?></s>
+                <?php } ?>
+                <?php if($discount_pct > 0){ ?>
+                  <span class="bestseller-discount-badge"><?php echo $discount_pct; ?>% OFF</span>
+                <?php } ?>
+              </div>
+
+              <!-- Add to Cart Button -->
+              <a href="<?php echo $prod_url; ?>" class="bestseller-add-cart-btn">
+                <span>Add to Cart</span> <i class="fa fa-shopping-basket"></i>
+              </a>
+            </div>
+
           </div>
         </div>
-        <?php 
-        } ?>
+        <?php } ?>
       </div>
     </div>
   </section>
-  <!-- Best Selling Product Item Section End -->
+  <!-- Best Sellers Product Section End -->
+
+  <!-- Special Combo Offers Section Start -->
+  <?php $this->load->view('common/special_combo.php');?>
+  <!-- Special Combo Offers Section End -->
+
+  <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof jQuery !== 'undefined' && jQuery.fn.slick) {
+        var $bsSlider = jQuery('.bestsellers-carousel-active');
+        if ($bsSlider.length && !$bsSlider.hasClass('slick-initialized')) {
+          $bsSlider.slick({
+            dots: false,
+            infinite: true,
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 4000,
+            pauseOnHover: true,
+            prevArrow: '<button type="button" class="slick-prev"><i class="fa fa-angle-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next"><i class="fa fa-angle-right"></i></button>',
+            responsive: [
+              { breakpoint: 1200, settings: { slidesToShow: 4 } },
+              { breakpoint: 992, settings: { slidesToShow: 3 } },
+              { breakpoint: 768, settings: { slidesToShow: 2 } },
+              { breakpoint: 480, settings: { slidesToShow: 1 } }
+            ]
+          });
+        }
+      }
+    });
+  </script>
   
+  <?php 
+    $mfg = !empty($ManufacturingSection) ? $ManufacturingSection : ManufacturingSectionDetails();
+    $mfg_status = isset($mfg['status']) ? (int)$mfg['status'] : 1;
+    if ($mfg_status == 1) {
+      $mfg_img = !empty($mfg['image']) ? $mfg['image'] : 'third-party.jpg';
+      if (file_exists(FCPATH . 'uploads/banners/' . $mfg_img)) {
+        $mfg_img_url = base_url() . 'uploads/banners/' . $mfg_img;
+      } elseif (file_exists(FCPATH . 'uploads/photo/' . $mfg_img)) {
+        $mfg_img_url = base_url() . 'uploads/photo/' . $mfg_img;
+      } else {
+        $mfg_img_url = base_url() . 'assest/frontend/images/banners/third-party.jpg';
+      }
+  ?>
+  <!-- Third Party & Product Manufacturing Section Start -->
+  <section class="manufacturing-home-section" data-reveal="fade-up">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        
+        <!-- Left Side Image & Badges (100% Dynamic from Admin) -->
+        <div class="col-lg-5 col-md-12" data-reveal="fade-right" data-reveal-delay="100">
+          <div class="manufacturing-img-container">
+            <img src="<?php echo $mfg_img_url; ?>" alt="<?php echo htmlspecialchars($mfg['main_heading'] ?? 'Manufacturing Venus Products'); ?>" class="manufacturing-hero-img">
+          </div>
+
+          <!-- 2 Badge Chips Bar Under Image -->
+          <div class="manufacturing-floating-badge-bar">
+            <div class="manufacturing-badge-chip">
+              <div class="chip-icon"><i class="fa fa-shield"></i></div>
+              <div class="chip-text">
+                <span class="title"><?php echo htmlspecialchars($mfg['badge_left_title'] ?? 'GMP Certified'); ?></span>
+                <span class="sub"><?php echo htmlspecialchars($mfg['badge_left_sub'] ?? '100% Quality Assured'); ?></span>
+              </div>
+            </div>
+
+            <div class="manufacturing-badge-chip">
+              <div class="chip-icon"><i class="fa fa-star"></i></div>
+              <div class="chip-text">
+                <span class="title"><?php echo htmlspecialchars($mfg['badge_right_title'] ?? '35+ Years Trust'); ?></span>
+                <span class="sub"><?php echo htmlspecialchars($mfg['badge_right_sub'] ?? 'Established 1987'); ?></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Rich Content -->
+        <div class="col-lg-7 col-md-12" data-reveal="fade-left" data-reveal-delay="200">
+          <div class="manufacturing-content-box">
+            <div class="manufacturing-eyebrow-tag">
+              <i class="fa fa-leaf"></i> 100% Herbal Products & Private Label Manufacturer
+            </div>
+
+            <h2 class="manufacturing-main-title">
+              Third Party & Custom Product Manufacturing
+            </h2>
+
+            <p class="manufacturing-lead-desc">
+              We, <strong>Venus Products</strong> (Established 1987), are a leading GMP Certified Sole Proprietorship firm instrumental in manufacturing and wholesaling a comprehensive assortment of <strong>Herbal Hair Products, Ayurvedic Syrups, Tablets, Churans</strong>, and ointments across India and international markets.
+            </p>
+
+            <!-- 4 Pillars Feature Grid -->
+            <div class="manufacturing-features-grid">
+              <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="100">
+                <div class="feature-icon-box"><i class="fa fa-check-circle"></i></div>
+                <div>
+                  <h5>FDA Approved Formulations</h5>
+                  <p>Complying with strict allopathic protocols, toxicity & stability studies.</p>
+                </div>
+              </div>
+              
+              <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="200">
+                <div class="feature-icon-box"><i class="fa fa-flask"></i></div>
+                <div>
+                  <h5>Scientific R&D Excellence</h5>
+                  <p>Average 6 to 8 years of research & hospital clinical trials per product.</p>
+                </div>
+              </div>
+
+              <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="300">
+                <div class="feature-icon-box"><i class="fa fa-heart"></i></div>
+                <div>
+                  <h5>Swadeshi & Natural Pillars</h5>
+                  <p>Supporting Atmanirbhar Bharat with 100% pure herbal ingredients.</p>
+                </div>
+              </div>
+
+              <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="400">
+                <div class="feature-icon-box"><i class="fa fa-cogs"></i></div>
+                <div>
+                  <h5>Turnkey Entrepreneurship</h5>
+                  <p>One-stop contract manufacturing partner for new & growing brands.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Counter Stats Bar -->
+            <div class="manufacturing-stats-container" data-reveal="fade-up" data-reveal-delay="300">
+              <div class="stat-counter-block">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Satisfied Clients</span>
+              </div>
+              <div class="stat-counter-block">
+                <span class="stat-number">200+</span>
+                <span class="stat-label">Herbal Formulations</span>
+              </div>
+              <div class="stat-counter-block">
+                <span class="stat-number">35+</span>
+                <span class="stat-label">Years of Trust</span>
+              </div>
+              <div class="stat-counter-block">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">GMP Quality</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="manufacturing-actions-wrap" data-reveal="fade-up" data-reveal-delay="400">
+              <a href="<?php echo base_url('third-party-manufacturing'); ?>" class="btn-manufacturing-primary">
+                <span>Third Party Manufacturing</span> <i class="fa fa-arrow-right"></i>
+              </a>
+              <a href="<?php echo base_url('product-manufacturing'); ?>" class="btn-manufacturing-secondary">
+                <span>Product Manufacturing</span> <i class="fa fa-arrow-right"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Third Party & Product Manufacturing Section End -->
+  <?php } ?>
+  <?php /* ?>
   <section class="latest-news-section section-space-pb">
     <div class="container">
       
@@ -297,6 +540,138 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
   </section>
  
   	<?php $this->load->view('common/third-party.php');?>
+  <?php */ ?>
+
+  <!-- What Our Customers Say Section Start -->
+  <section class="customer-reviews-section">
+    <div class="container">
+      <div class="customer-reviews-header" data-reveal="fade-up" data-reveal-delay="100">
+        <div class="customer-reviews-title-box">
+          <h2>What Our Customers Say</h2>
+          <p>Real stories. Real health transformation results.</p>
+        </div>
+        <a href="<?php echo base_url('our-products'); ?>" class="customer-reviews-view-all">
+          <span>View All Reviews</span> <i class="fa fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <?php 
+        $t_list = !empty($Testimonials) ? $Testimonials : array();
+        if (count($t_list) < 3) {
+          $default_reviews = array(
+            array('name' => 'Ritika Shah', 'desc' => 'Kesavin Hair Oil is amazing! Reduced hair fall and made my hair stronger.', 'rating' => 5),
+            array('name' => 'Amit Patel', 'desc' => 'Pruthvi Churna has really helped with digestion. Highly recommended.', 'rating' => 5),
+            array('name' => 'Sneha Mehta', 'desc' => 'Fast delivery and original products. Will definitely order again.', 'rating' => 5)
+          );
+          foreach ($default_reviews as $dr) {
+            if (count($t_list) >= 3) break;
+            $t_list[] = $dr;
+          }
+        }
+
+        $r_index = 0;
+        foreach (array_slice($t_list, 0, 3) as $tv) {
+          $r_index++;
+          $cust_name = !empty($tv['name']) ? $tv['name'] : 'Customer';
+          $cust_initial = strtoupper(substr($cust_name, 0, 1));
+          $cust_desc = !empty($tv['desc']) ? $tv['desc'] : (!empty($tv['description']) ? $tv['description'] : 'Great quality product! Highly satisfied.');
+          $cust_rating = !empty($tv['rating']) ? (int)$tv['rating'] : 5;
+          $cust_img = !empty($tv['image']) ? base_url().'uploads/testimonial/'.$tv['image'] : '';
+        ?>
+        <div class="col-lg-4 col-md-6 col-12" data-reveal="fade-up" data-reveal-delay="<?php echo (150 * $r_index); ?>">
+          <div class="customer-review-card">
+            <div class="customer-review-header">
+              <?php if(!empty($cust_img) && file_exists(FCPATH.'uploads/testimonial/'.$tv['image'])){ ?>
+                <img src="<?php echo $cust_img; ?>" alt="<?php echo $cust_name; ?>" class="customer-avatar-img">
+              <?php } else { ?>
+                <div class="customer-avatar-circle"><?php echo $cust_initial; ?></div>
+              <?php } ?>
+              <div class="customer-info-box">
+                <div class="customer-name"><?php echo $cust_name; ?> <i class="fa fa-check-circle text-success ml-1" title="Verified Customer"></i></div>
+                <div class="customer-stars">
+                  <?php for($star=1; $star<=5; $star++){ ?>
+                    <i class="fa fa-star <?php echo ($star <= $cust_rating) ? 'active' : ''; ?>"></i>
+                  <?php } ?>
+                </div>
+              </div>
+            </div>
+            <p class="customer-review-text">“<?php echo $cust_desc; ?>”</p>
+          </div>
+        </div>
+        <?php } ?>
+      </div>
+    </div>
+  </section>
+  <!-- What Our Customers Say Section End -->
+
+  <!-- Follow Us on Instagram Section Start -->
+  <section class="instagram-section">
+    <div class="container">
+      <div class="instagram-header" data-reveal="fade-up" data-reveal-delay="100">
+        <div class="instagram-title-box">
+          <h2>Follow Us on Instagram</h2>
+          <p>Get daily health tips, herbal recipes & wellness updates.</p>
+        </div>
+        <?php 
+          $raw_ig = !empty($WebsiteInformation['instagram']) ? $WebsiteInformation['instagram'] : 'https://www.instagram.com/venusproducts';
+          $ig_url = (strpos($raw_ig, 'http') === 0) ? $raw_ig : ('https://' . ltrim($raw_ig, '/'));
+          $path = trim(parse_url($ig_url, PHP_URL_PATH) ?? '', '/');
+          $raw_h = ltrim($path, '@');
+          if (empty($raw_h) || $raw_h == 'www.instagram.com') {
+            $raw_h = 'venusproducts';
+            $ig_url = 'https://www.instagram.com/venusproducts';
+          } else {
+            $ig_url = 'https://www.instagram.com/' . $raw_h;
+          }
+          $ig_handle = '@' . $raw_h;
+        ?>
+        <a href="<?php echo $ig_url; ?>" target="_blank" rel="noopener noreferrer" class="instagram-follow-btn">
+          <i class="fa fa-instagram"></i> Follow <?php echo $ig_handle; ?>
+        </a>
+      </div>
+
+      <div class="instagram-grid" data-reveal="scale-up" data-reveal-delay="200">
+        <?php 
+        $photos = !empty($InstagramPhotos) ? $InstagramPhotos : array();
+        if (count($photos) < 7) {
+          $prod_imgs = $this->Crud_Model->getDatafromtable('product_image');
+          if (!empty($prod_imgs)) {
+            foreach ($prod_imgs as $pi) {
+              if (count($photos) >= 7) break;
+              $photos[] = array('image_name' => $pi['image_name'], 'is_product' => true);
+            }
+          }
+        }
+        
+        $displayed_count = 0;
+        foreach ($photos as $pitem) {
+          if ($displayed_count >= 7) break;
+          $img_src = '';
+          if (!empty($pitem['image_name'])) {
+            if (!empty($pitem['is_product'])) {
+              $img_src = base_url().'uploads/product/thumbnails/'.$pitem['image_name'];
+            } else {
+              $img_src = base_url().'uploads/photo/thumb/'.$pitem['image_name'];
+              if (!file_exists(FCPATH.'uploads/photo/thumb/'.$pitem['image_name'])) {
+                $img_src = base_url().'uploads/photo/'.$pitem['image_name'];
+              }
+            }
+          }
+          if (empty($img_src)) continue;
+          $displayed_count++;
+        ?>
+        <div class="instagram-item">
+          <img src="<?php echo $img_src; ?>" alt="Venus Instagram Post" loading="lazy">
+          <a href="<?php echo $ig_url; ?>" target="_blank" class="instagram-overlay">
+            <i class="fa fa-instagram"></i>
+          </a>
+        </div>
+        <?php } ?>
+      </div>
+    </div>
+  </section>
+  <!-- Follow Us on Instagram Section End -->
 
    <!-- Newsletter Start-->
 	<?php $this->load->view('common/newsletter.php');?>

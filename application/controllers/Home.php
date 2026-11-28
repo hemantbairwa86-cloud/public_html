@@ -85,8 +85,40 @@ class Home extends MY_Controller {
         }
         $this->data['products_best'] =$product_best;
 
-        //echo "<pre>"; print_r($this->data['products_new']); exit;
+        // Fetch dynamic customer testimonials
+        $testimonials = $this->Crud_Model->getDatafromtablewhere('testimonial', array('status' => 1), 'DESC');
+        if (empty($testimonials)) {
+            $reviews = $this->Crud_Model->getDatafromtablewhere('product_reviews', array('status' => 1), 'DESC');
+            if (!empty($reviews)) {
+                $testimonials = array();
+                foreach ($reviews as $rev) {
+                    $testimonials[] = array(
+                        'name'    => !empty($rev['full_name']) ? $rev['full_name'] : 'Valued Customer',
+                        'city'    => !empty($rev['city']) ? $rev['city'] : '',
+                        'desc'    => !empty($rev['review']) ? $rev['review'] : (!empty($rev['description']) ? $rev['description'] : ''),
+                        'rating'  => !empty($rev['rating']) ? $rev['rating'] : 5,
+                        'image'   => ''
+                    );
+                }
+            }
+        }
+        $this->data['Testimonials'] = $testimonials;
 
+        // Fetch dynamic instagram / gallery photos
+        $insta_photos = $this->Crud_Model->getDatafromtable('photo_gallery_detail');
+        $this->data['InstagramPhotos'] = !empty($insta_photos) ? $insta_photos : array();
+
+        $website_info = !empty($this->data['WebsiteInformation']) ? $this->data['WebsiteInformation'] : WebsiteInformation();
+        $raw_ig = !empty($website_info['instagram']) ? $website_info['instagram'] : 'https://instagram.com/venusproducts';
+        $clean_ig_url = (strpos($raw_ig, 'http') === 0) ? $raw_ig : ('https://' . ltrim($raw_ig, '/'));
+        $raw_handle = preg_replace('#^https?://(www\.)?instagram\.com/#i', '', rtrim($clean_ig_url, '/'));
+        $raw_handle = trim($raw_handle, '/@');
+        if (empty($raw_handle) || strcasecmp($raw_handle, 'www.instagram.com') === 0) {
+            $raw_handle = 'venusproducts';
+            $clean_ig_url = 'https://www.instagram.com/venusproducts';
+        }
+        $this->data['InstagramUrl'] = $clean_ig_url;
+        $this->data['InstagramHandle'] = '@' . $raw_handle;
 
 		$this->load->view('home',$this->data);
 	}

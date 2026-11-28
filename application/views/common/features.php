@@ -1,39 +1,39 @@
-<section class="our-feature-section">
+<section class="our-feature-section py-4">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-3 col-md-6 col-sm-6">
+    <div class="row g-3">
+      <div class="col-lg-3 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="100">
         <div class="single-feature-item">
-          <div class="feature-icon feature-icon-1"> <i class="icon-rt-shipping-fast-solid"></i> </div>
+          <div class="feature-icon feature-icon-1"> <i class="fa fa-truck"></i> </div>
           <div class="feature-content">
             <h6 class="title">Free Shipping</h6>
-            <p class="description">Online Only. Exclusions Apply</p>
+            <p class="description">On Orders Above ₹499 Across India</p>
           </div>
         </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="col-lg-3 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="200">
         <div class="single-feature-item">
-          <div class="feature-icon feature-icon-2"> <i class="icon-rt-money-bill-wave-solid"></i> </div>
+          <div class="feature-icon feature-icon-2"> <i class="fa fa-tag"></i> </div>
           <div class="feature-content">
             <h6 class="title">Best Price Guarantee</h6>
-            <p class="description">If You Find a Lower Price</p>
+            <p class="description">Direct Manufacturer Pricing</p>
           </div>
         </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="col-lg-3 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="300">
         <div class="single-feature-item">
-          <div class="feature-icon feature-icon-3"> <i class="icon-rt-gift-solid"></i> </div>
+          <div class="feature-icon feature-icon-3"> <i class="fa fa-shield"></i> </div>
           <div class="feature-content">
-            <h6 class="title">Free Curbside Pickup</h6>
-            <p class="description">Grab Your Gear and Go</p>
+            <h6 class="title">100% Authentic</h6>
+            <p class="description">GMP Certified Pure Formulations</p>
           </div>
         </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-sm-6">
+      <div class="col-lg-3 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="400">
         <div class="single-feature-item">
-          <div class="feature-icon feature-icon-4"> <i class="icon-rt-help-buoy-outline"></i> </div>
+          <div class="feature-icon feature-icon-4"> <i class="fa fa-headphones"></i> </div>
           <div class="feature-content">
-            <h6 class="title">Quick Support</h6>
-            <p class="description">Contact us in working Hours</p>
+            <h6 class="title">Expert Support</h6>
+            <p class="description">Ayurvedic Consultation Support</p>
           </div>
         </div>
       </div>

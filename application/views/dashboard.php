@@ -472,34 +472,21 @@ function update_to_cart(rowid="",qty="")
 
 function check_confirm_remove(rid)
   {
-    swal({
-          title: "Remove from Cart",
-          text: 'Are You Sure Remove this Product ?',
-          icon: "error",
-          buttons: true,
-          dangerMode: true,
-        })
-        .then((willDelete) => {
-          if (willDelete) {
-            if(rid!="")
+    if(rid!="")
+    {
+        $.ajax({  
+          url:APP_URL+"cart/remove_from_cart",  
+          method:"POST",  
+          dataType:"JSON",
+          data:{rid:rid},  
+          success:function(data){  
+            if(data.error==0)
             {
-                swal("Product removed successfully from cart.");
-                $.ajax({  
-                  url:APP_URL+"cart/remove_from_cart",  
-                  method:"POST",  
-                  dataType:"JSON",
-                  data:{rid:rid},  
-                  success:function(data){  
-                    if(data.error==0)
-                    {
-                        location.reload();
-                    }
-                  }
-                });  
+                showVenusToast('success', 'Product removed successfully from cart.');
+                setTimeout(function(){ location.reload(); }, 800);
             }
-          } else {
-            //swal("Your imaginary file is safe!");
           }
-        })
+        });  
+    }
   }
 </script>

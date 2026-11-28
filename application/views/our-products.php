@@ -92,78 +92,115 @@ to {
   <?php $this->load->view('common/header.php');?>
 </header>
 <main>
-  <!-- Breadcrumb Start -->
-  <section class="breadcrumb-section">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="breadcrumb-content">
-            <h1 class="page-title">Venus Products</h1>
-            <ul class="breadcrumb-page-list">
-              <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
-              <li class="breadcrumb-item"><a href="javascript:void(0);">Our Products</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+  <!-- Hero Section Start -->
+  <section class="vp-our-products-hero text-center" data-reveal="fade-down">
+    <div class="container position-relative" style="z-index: 2;">
+      <h1 class="page-title">Venus Products & Formulations</h1>
+      <p class="hero-subtitle">Discover our comprehensive collection of pure Ayurvedic syrups, oils, powders, and wellness treatments crafted since 1987.</p>
+      <ul class="breadcrumb-page-list">
+        <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
+        <li class="breadcrumb-item active">Our Products</li>
+      </ul>
     </div>
   </section>
+  <!-- Hero Section End -->
+
   <?php $this->load->view('common/categories.php');?>
-  <!-- Breadcrumb End -->
-  <?php foreach ($CollectionDetails as $ckey => $cvalue) { ?>
-  <section class="product-item-section pb-5 pt-5">
+
+  <!-- Category Products Loops -->
+  <?php foreach ($CollectionDetails as $ckey => $cvalue) { 
+    $products = products_by_category($cvalue['id']);
+    if (empty($products)) continue;
+  ?>
+  <section class="product-item-section py-5" data-reveal="fade-up">
     <div class="container">
-      <div class="row">
-        <div class="col-12 position-relative">
-          <div class="d-lg-flex align-items-center justify-content-lg-between mb-4">
-            <div class="section-title-wrap mb-md-0">
-              <h2 class="section-title" style="color:#009a5d"><?php echo ucwords($cvalue['name']);?> </h2>
-              <p></p>
-            </div>
-          </div>
-        </div>
+      <div class="vp-category-section-header">
+        <h2 class="sec-title"><?php echo ucwords($cvalue['name']);?></h2>
+        <a href="<?php echo base_url(); ?>products/<?php echo $cvalue['slug'];?>" class="bestsellers-view-all-link">
+          Explore All <?php echo ucwords($cvalue['name']);?> <i class="fa fa-arrow-right"></i>
+        </a>
       </div>
-      <div class="custom-row product-border-box">
-        <div class="custom-col-20 d-none d-lg-block">
-          <div class="container h-100 mybg">
-            <div class="row align-items-center h-100">
-              <div class="col-12 mx-auto">
-                <div class="jumbotron" style="font-size:2.2rem;text-align:center;font-weight:800;line-height:38px;color:#FFFFFF;"> <?php echo ucwords($cvalue['name']);?><br>
-                  <a href="<?php echo  base_url(); ?>products/<?php echo $cvalue['slug'];?>" class="btn success mt-3">View All</a> </div>
-              </div>
+      
+      <div class="row g-4 align-items-stretch">
+        <!-- Left Category Glass Banner -->
+        <div class="col-xl-3 col-lg-3 col-md-4 d-none d-lg-block">
+          <div class="vp-category-feature-card">
+            <div class="vp-category-badge-icon">
+              <i class="fa fa-leaf"></i>
             </div>
+            <h3 class="cat-title"><?php echo ucwords($cvalue['name']);?></h3>
+            <p class="cat-desc">100% Pure & Certified Formulations</p>
+            <a href="<?php echo base_url(); ?>products/<?php echo $cvalue['slug'];?>" class="vp-cat-btn">
+              View All <i class="fa fa-arrow-right"></i>
+            </a>
           </div>
         </div>
-        <div class="custom-col-80">
-          <div class="tab-content">
-            <div class="tab-pane active" id="fruits">
-              <div class="product-slider-active-4">
-                <?php $products = products_by_category($cvalue['id']); 
-				        foreach ($products as $key => $v) { ?>
-                <div class="single-product-item">
-                  <div class="single-product-item-image"> <a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>" class="prodcut-images"> <img class="primary-image" src="<?php echo  base_url().'uploads/product/thumbnails/'.$v['images'][0]['image_name']; ?>" alt="<?php echo $v['name']; ?>"> </a>
-                    <ul class="single-product-item-action">
-                      <li class="single-product-item-action-list"> <a href="javascript:void(0);" onClick="FavoriteProducts(<?php echo $v['id']; ?>);"  class="single-product-item-action-link"><i class="icon-rt-heart2"></i></a> </li>
-                      <li class="single-product-item-action-list"> <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $v['id']; ?>" class="single-product-item-action-link"><i class="icon-rt-eye2"></i></a> </li>
-                      <li class="single-product-item-action-list product-cart"> <a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>" class="single-product-item-action-link"><i class="icon-rt-basket-outline"></i></a> </li>
-                    </ul>
-                  </div>
-                  <div class="single-product-item-content">
-                    <div class="single-product-item-rating"> <i class="icon-rt-star-solid select-star"></i> <i class="icon-rt-star-solid select-star"></i> <i class="icon-rt-star-solid select-star"></i> <i class="icon-rt-star-solid select-star"></i> <i class="icon-rt-star-solid"></i> </div>
-                    <h6 class="single-product-item-title"><a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>"><?php echo $v['name']; ?></a></h6>
-                    <div class="single-product-item-price"> <?php echo $v['price_list'][0]['new_price']; ?> - <s><?php echo $v['price_list'][0]['old_price']; ?></s> </div>
+
+        <!-- Right Product Slider -->
+        <div class="col-xl-9 col-lg-9 col-md-12 col-12">
+          <div class="product-slider-active-4">
+            <?php foreach ($products as $key => $v) { ?>
+            <div class="single-product-item">
+              <div class="bestseller-glass-card">
+                <div class="bestseller-card-top-bar">
+                  <span class="bestseller-badge-pill"><i class="fa fa-star"></i> Authentic</span>
+                </div>
+                
+                <div class="bestseller-img-box">
+                  <a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>">
+                    <img src="<?php echo base_url().'uploads/product/thumbnails/'.$v['images'][0]['image_name']; ?>" alt="<?php echo $v['name']; ?>">
+                  </a>
+                  <div class="bestseller-action-buttons">
+                    <a href="javascript:void(0);" onClick="FavoriteProducts(<?php echo $v['id']; ?>);" class="bestseller-action-btn" title="Add to Wishlist"><i class="fa fa-heart"></i></a>
+                    <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $v['id']; ?>" class="bestseller-action-btn"><i class="fa fa-eye"></i></a>
                   </div>
                 </div>
-                <?php }
-                                    ?>
+
+                <div class="bestseller-content-box">
+                  <div class="bestseller-rating-row">
+                    <div class="bestseller-stars">
+                      <i class="fa fa-star active"></i>
+                      <i class="fa fa-star active"></i>
+                      <i class="fa fa-star active"></i>
+                      <i class="fa fa-star active"></i>
+                      <i class="fa fa-star active"></i>
+                    </div>
+                    <span class="bestseller-rating-count">(4.9)</span>
+                  </div>
+
+                  <h6 class="bestseller-title">
+                    <a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>"><?php echo $v['name']; ?></a>
+                  </h6>
+
+                  <?php 
+                    $new_price = isset($v['price_list'][0]['new_price']) ? (float)$v['price_list'][0]['new_price'] : 0;
+                    $old_price = isset($v['price_list'][0]['old_price']) ? (float)$v['price_list'][0]['old_price'] : 0;
+                  ?>
+                  <div class="bestseller-price-row">
+                    <span class="bestseller-price">₹<?php echo number_format($new_price, 2); ?></span>
+                    <?php if ($old_price > $new_price) { 
+                      $discount = round((($old_price - $new_price) / $old_price) * 100);
+                    ?>
+                      <span class="bestseller-old-price">₹<?php echo number_format($old_price, 2); ?></span>
+                      <span class="bestseller-discount-badge"><?php echo $discount; ?>% OFF</span>
+                    <?php } ?>
+                  </div>
+
+                  <a href="<?php echo base_url()."product/".$cvalue['slug']."/".$v['slug']; ?>" class="bestseller-add-cart-btn">
+                    <span>View Product</span> <i class="fa fa-shopping-bag"></i>
+                  </a>
+                </div>
               </div>
             </div>
+            <?php } ?>
           </div>
         </div>
       </div>
     </div>
-  </section>
   <?php } ?>
+  <!-- Special Combo Offers Start -->
+  <?php $this->load->view('common/special_combo.php');?>
+  <!-- Special Combo Offers End -->
   <!-- Newsletter Start-->
   <?php $this->load->view('common/newsletter.php');?>
   <!-- Newsletter End -->

@@ -71,6 +71,7 @@
       <div class="collapse <?php if($curr_p == 'slider' || $curr_p == 'subscription' || $curr_p == 'counter'){ echo 'show'; } ?>" id="website-layouts">
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'slider'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/slider">Slider</a></li>
+          <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'manufacturing'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/manufacturing">Manufacturing Section</a></li>
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'subscription'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/subscription">Subscription</a></li>
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'counter'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/counter">Counter</a></li>
         </ul>

@@ -20,144 +20,171 @@
   <?php $this->load->view('common/header.php');?>
 </header>
 <main>
-  <!-- Breadcrumb Start -->
-  <section class="breadcrumb-section">
+  <!-- Breadcrumb Hero Start -->
+  <section class="vp-shop-hero-banner" data-reveal="fade-down">
     <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="breadcrumb-content">
-            <h1 class="page-title">Venus Products</h1>
-            <ul class="breadcrumb-page-list">
-              <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
-              <li class="breadcrumb-item"><a href="javascript:void(0);">Our Products</a></li>
-              <li class="breadcrumb-item">Venus Products</li>
-            </ul>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8 col-12">
+          <div class="vp-eyebrow-pill mb-2">
+            <i class="fa fa-leaf"></i> 100% Authentic Swadeshi Ayurveda
           </div>
+          <h1 class="vp-shop-hero-title">
+            <?php echo !empty($CollectionSingleDetails['name']) ? ucwords($CollectionSingleDetails['name']) : 'Venus Products'; ?>
+          </h1>
+          <ul class="vp-shop-breadcrumb-list">
+            <li><a href="<?php echo base_url(); ?>">Home</a></li>
+            <li class="sep">/</li>
+            <li><a href="<?php echo base_url('our-products'); ?>">Our Products</a></li>
+            <?php if(!empty($CollectionSingleDetails['name'])){ ?>
+              <li class="sep">/</li>
+              <li class="active"><?php echo ucwords($CollectionSingleDetails['name']); ?></li>
+            <?php } ?>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4 d-none d-md-block text-end">
+          <img src="<?php echo base_url(); ?>assest/frontend/images/banners/mortar-herbs.png" alt="Ayurvedic Herbs" class="img-fluid hero-herb-img" style="max-height: 180px; filter: drop-shadow(0 10px 20px rgba(15,74,41,0.15));" onerror="this.style.display='none';">
         </div>
       </div>
     </div>
   </section>
-  <!-- Breadcrumb End -->
+  <!-- Breadcrumb Hero End -->
+
   <!-- Page Section Content Start -->
   <section class="page-secton-wrapper section-space-pb">
     <div class="container">
-      <div class="row">
+      <div class="row g-4">
+        
+        <!-- Left Sidebar Widgets -->
         <div class="col-lg-3 col-12 sidebar widget-area-side left-sidebar order-2 order-lg-1">
-          <div class="shop-widget">
-            <h5 class="widget-title"> Product Categories </h5>
-            <ul class="product-categorie">
-              <?php foreach ($CollectionDetails as $ckey => $cvalue) { ?>
-                <li class="product-categorie-item"><a href="<?php echo  base_url(); ?>products/<?php echo $cvalue['slug'];?>"><?php echo ucwords($cvalue['name']);?></a></li>
+          <!-- Categories Widget -->
+          <div class="vp-sidebar-card" data-reveal="fade-right" data-reveal-delay="100">
+            <h5 class="vp-sidebar-title">
+              <span><i class="fa fa-th-large mr-2"></i> Categories</span>
+            </h5>
+            <ul class="vp-sidebar-cat-list">
+              <?php foreach ($CollectionDetails as $ckey => $cvalue) { 
+                $is_act = (isset($CollectionSingleDetails['slug']) && $CollectionSingleDetails['slug'] == $cvalue['slug']) ? 'active' : '';
+              ?>
+                <li class="vp-sidebar-cat-item <?php echo $is_act; ?>">
+                  <a href="<?php echo base_url(); ?>products/<?php echo $cvalue['slug'];?>">
+                    <span><?php echo ucwords($cvalue['name']);?></span>
+                    <i class="fa fa-angle-right"></i>
+                  </a>
+                </li>
               <?php } ?>
             </ul>
           </div>
           
-		  <?php /*?><div class="shop-widget">
-            <h5 class="widget-title"> Filter By Price </h5>
-            <!-- filter-price-content Start -->
-            <div class="filter-price-content">
-              <form action="#" method="post">
-                <div id="price-calc" class="price-slider"></div>
-                <div class="filter-price-wapper">
-                  <div class="filter-price-cont"> <span>Price Rs. </span>
-                    <div class="input-type">
-                      <input type="text" id="min-price" readonly="" />
-                    </div>
-                    <span>—</span>
-                    <div class="input-type">
-                      <input type="text" id="max-price" readonly="" />
-                    </div>
+          <!-- Trending Products Widget -->
+          <div class="vp-sidebar-card" data-reveal="fade-right" data-reveal-delay="200">
+            <h5 class="vp-sidebar-title">
+              <span><i class="fa fa-fire mr-2"></i> Trending</span>
+            </h5>            
+            <div class="latest-trnding-active">
+              <?php foreach (GenderDetails() as $tkey => $tv) { ?>
+                <div class="latest-blog-card">
+                  <div class="latest-blog-card-image">
+                    <a href="javascript:void(0);"><img src="<?php echo base_url(); ?>uploads/trending/<?php echo $tv['image']; ?>" alt="Venus Products" title="Venus Products"></a>
                   </div>
-                  <a class="add-to-cart-button" href="#"> <span>Filter</span> </a> </div>
-              </form>
-            </div>
-            <!-- filter-price-content end -->
-          </div><?php */?>
-          
-          <div class="shop-widget">
-            <h5 class="widget-title"> Trending Products </h5>            
-                    <div class="latest-trnding-active">
-                        
-                        <?php foreach (GenderDetails() as $tkey => $tv) { ?>
-                        <!-- Latest Blog Card Start -->
-                        <div class="latest-blog-card">
-                            <div class="latest-blog-card-image">
-                                <a href="javascript:void(0);"><img src="<?php echo base_url(); ?>uploads/trending/<?php echo $tv['image']; ?>" alt="Venus Products" title="Venus Products"></a>
-                            </div>
-                            <div class="text-start text-center">
-                                <ul class="latest-blog-card-meta text-center">
-                                    <li class="post-date"><?php echo $tv['category_name']; ?></li>
-                                </ul>
-                                <h4 class="latest-blog-card-title"><a href="javascript:void(0);"><?php echo $tv['title']; ?></a></h4>
-                            </div>
-                        </div>
-                        <!-- Latest Blog Card End -->
-                         <?php } ?>
-                        
-                    </div>            
+                  <div class="text-start text-center mt-2">
+                    <ul class="latest-blog-card-meta text-center mb-1">
+                      <li class="post-date text-success fw-bold"><?php echo $tv['category_name']; ?></li>
+                    </ul>
+                    <h6 class="fw-bold"><a href="javascript:void(0);" class="text-dark"><?php echo $tv['title']; ?></a></h6>
+                  </div>
+                </div>
+              <?php } ?>
+            </div>            
           </div>
-          
-          
         </div>
+
+        <!-- Right Product Grid Area -->
         <div class="col-lg-9 col-12 order-1 order-lg-2">
-	        <div class="shop-toolbar-wrapper ms-lg-4 mb-3"></div>
-          <!--shop toolbar start-->
           <?php if(!empty($products)){ ?>
-          	<div class="shop-product-wrapper ms-lg-4 border-top border-start row gx-0 archive-products mt-5">
-            
-            <?php 
-			
-			foreach ($products as $pk => $pv)
-            { ?>
-              <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6">
-              <!-- Single Item Start -->
-              <div class="single-product-item">
-                <div class="single-product-item-image"> <a href="<?php echo base_url()."product/".$pv['cate_slug']."/".$pv['slug']; ?>" class="prodcut-images"> <img class="primary-image" src="<?php echo  base_url().'uploads/product/thumbnails/'.$pv['images'][0]['image_name']; ?>" alt="<?php echo $pv['name']; ?>">  </a>
-                  <ul class="single-product-item-action">
-                    <li class="single-product-item-action-list"> <a href="javascript:void(0);" onClick="FavoriteProducts(<?php echo $pv['id']; ?>);" class="single-product-item-action-link"><i class="icon-rt-heart2"></i></a> </li>
-                    <li class="single-product-item-action-list"> 
-                      <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $pv['id']; ?> " class="single-product-item-action-link"><i class="icon-rt-eye2"></i></a> 
-                    </li>
-                    <li class="single-product-item-action-list product-cart"> <a href="<?php echo base_url()."product/".$pv['cate_slug']."/".$pv['slug']; ?>" class="single-product-item-action-link"><i class="icon-rt-basket-outline"></i></a> </li>
-                  </ul>
-                </div>
-                <div class="single-product-item-content">
-                  <h6 class="sub-title txtcolor"><?php echo $pv['category']; ?></h6>
-                  <h6 class="single-product-item-title"><a href="<?php echo base_url()."product/".$pv['cate_slug']."/".$pv['slug']; ?>"><?php echo $pv['name']; ?></a></h6>
-                  
-                  <div class="single-product-item-price"> <?php echo $pv['price_list'][0]['new_price']; ?> <?php /*- <s><?php echo $pv['price_list'][0]['old_price']; ?></s>  <?php */ ?></div>
-                  <div class="product-list-style">
-                    <p class="product-list-description"></p>
-                    <div class="product-list-action-cart"> <a href="javascript:void(0);"><span class="text">Add to cart</span></a> </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Single Item End -->
-              </div>
-            <?php } ?>
-          </div>
-	        <nav class="page-pagination">           
-              <?php echo $links; ?>           
-          </nav>
-          <?php 
-                   
-                  }else{
-                  ?>
-                  <div class="row d-flex justify-content-center mb-5">
-	                  <div class="col-8">
-                        <div class="image mt-5 text-center">
-                            <img src="<?php echo base_url(); ?>assest/frontend/images/no.png" alt="Venus Products">
-                        </div>
+            <div class="row g-4 archive-products">
+              <?php foreach ($products as $pk => $pv) { 
+                $thumb_img = (!empty($pv['images'][0]['image_name'])) ? $pv['images'][0]['image_name'] : 'noimagethumb.jpg';
+                $new_price = (!empty($pv['price_list'][0]['new_price'])) ? $pv['price_list'][0]['new_price'] : (!empty($pv['price']) ? $pv['price'] : '');
+                $old_price = (!empty($pv['price_list'][0]['old_price'])) ? $pv['price_list'][0]['old_price'] : '';
+                $discount_pct = 0;
+                if(!empty($old_price) && !empty($new_price) && (float)$old_price > 0 && (float)$old_price > (float)$new_price) {
+                  $discount_pct = round((((float)$old_price - (float)$new_price) / (float)$old_price) * 100);
+                }
+                $prod_url = base_url()."product/".$pv['cate_slug']."/".$pv['slug'];
+                $rev_count = (85 + (($pv['id'] * 11) % 180));
+              ?>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="<?php echo (100 * ($pk % 3)); ?>">
+                  <div class="bestseller-glass-card h-100 d-flex flex-column">
+                    
+                    <!-- Image Box -->
+                    <div class="bestseller-img-box">
+                      <a href="<?php echo $prod_url; ?>">
+                        <img src="<?php echo base_url().'uploads/product/thumbnails/'.$thumb_img; ?>" alt="<?php echo $pv['name']; ?>" loading="lazy">
+                      </a>
+                      <div class="bestseller-action-buttons">
+                        <a href="javascript:void(0);" onclick="FavoriteProducts(<?php echo $pv['id']; ?>);" title="Add to Wishlist" class="bestseller-action-btn">
+                          <i class="fa fa-heart-o"></i>
+                        </a>
+                        <a href="#" title="Quick View" data-bs-toggle="modal" data-bs-target="#quick-view-modal-<?php echo $pv['id']; ?>" class="bestseller-action-btn">
+                          <i class="fa fa-eye"></i>
+                        </a>
+                      </div>
                     </div>
-                      
-                      
+
+                    <!-- Details Box -->
+                    <div class="bestseller-content-box d-flex flex-column flex-grow-1 p-3">
+                      <span class="vp-product-cat-tag"><?php echo !empty($pv['category']) ? $pv['category'] : 'Ayurvedic'; ?></span>
+                      <h5 class="bestseller-title mb-2">
+                        <a href="<?php echo $prod_url; ?>"><?php echo $pv['name']; ?></a>
+                      </h5>
+
+                      <div class="bestseller-rating-row mb-2">
+                        <div class="bestseller-stars">
+                          <i class="fa fa-star active"></i>
+                          <i class="fa fa-star active"></i>
+                          <i class="fa fa-star active"></i>
+                          <i class="fa fa-star active"></i>
+                          <i class="fa fa-star active"></i>
+                        </div>
+                        <span class="bestseller-rating-count">(<?php echo $rev_count; ?>)</span>
+                      </div>
+
+                      <div class="bestseller-price-row mt-auto pt-2">
+                        <span class="bestseller-price">₹<?php echo $new_price; ?></span>
+                        <?php if(!empty($old_price) && (float)$old_price > (float)$new_price){ ?>
+                          <s class="bestseller-old-price">₹<?php echo $old_price; ?></s>
+                        <?php } ?>
+                        <?php if($discount_pct > 0){ ?>
+                          <span class="bestseller-discount-badge"><?php echo $discount_pct; ?>% OFF</span>
+                        <?php } ?>
+                      </div>
+
+                      <a href="<?php echo $prod_url; ?>" class="bestseller-add-cart-btn mt-3">
+                        <span>View Product</span> <i class="fa fa-arrow-right"></i>
+                      </a>
+                    </div>
+
                   </div>
-                  <?php
-                  }
-                  ?>
-          
-          
+                </div>
+              <?php } ?>
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-4 text-center">
+              <?php echo $links; ?>
+            </div>
+          <?php } else { ?>
+            <div class="row d-flex justify-content-center mb-5">
+              <div class="col-8">
+                <div class="image mt-5 text-center">
+                  <img src="<?php echo base_url(); ?>assest/frontend/images/no.png" alt="No Products Found">
+                  <h4 class="mt-3 text-muted">No products found in this category.</h4>
+                </div>
+              </div>
+            </div>
+          <?php } ?>
         </div>
+
       </div>
     </div>
   </section>

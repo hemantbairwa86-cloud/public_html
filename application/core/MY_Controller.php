@@ -16,6 +16,7 @@ class MY_Controller extends CI_Controller
 		$DailyRateChangerDetails = DailyRateChangerDetails();
 		$this->data['DailyRateChangerDetails'] = (is_array($DailyRateChangerDetails) && isset($DailyRateChangerDetails['name'])) ? $DailyRateChangerDetails['name'] : '';
 		$this->data['WebsiteInformation'] =WebsiteInformation();
+		$this->data['SliderSettings'] =SliderSettings();
 		$this->data['CollectionDetails'] =CollectionDetails();
 		$this->data['CollectionDetailsFooter'] =CollectionDetails();
 		// print_r($this->data['CollectionDetailsFooter']);exit;
