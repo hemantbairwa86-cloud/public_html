@@ -36,7 +36,7 @@
                           <th>Image</th>
                           <th>Name</th>
                           <th>City</th>
-                          <th>Trending</th>
+                          <th>Show on Home</th>
                           <th>Status</th>
                           <th>Actions</th>
                       </tr>
@@ -65,8 +65,16 @@
                           <img src="<?php echo $img; ?>" alt="<?php echo $val['name']; ?>"></td>
                           <td><?php echo $val['name']; ?></td>
                           <td><?php echo $val['city']; ?></td>
-                           <td><?php if($val['homepage'] == 1){ echo "<span style='font-size: 25px;'><i class='fa fa-check' aria-hidden='true'></i></span>"; } ?>
-                           </td>
+                          <td><?php if($val['homepage'] == 1){ ?>
+                              <button type="button" class="btn btn-sm btn-toggle changestatus active" data-table="testimonial" data-field="homepage" data-id-name="id" data-id="<?php echo $val['id'];?>" data-toggle="button" aria-pressed="1" autocomplete="off">
+                              <div class="handle"></div>
+                              </button>
+                          <?php } else { ?>
+                              <button type="button" class="btn btn-sm btn-toggle changestatus" data-table="testimonial" data-field="homepage" data-id-name="id" data-id="<?php echo $val['id'];?>" data-toggle="button" aria-pressed="0" autocomplete="off">
+                              <div class="handle"></div>
+                              </button>
+                          <?php } ?>
+                          </td>
                           <td><?php if($val['status'] == 1){ ?>
                               <button type="button" class="btn btn-sm btn-toggle changestatus active" data-table="testimonial" data-field="status" data-id-name="id" data-id="<?php echo $val['id'];?>" data-toggle="button" aria-pressed="1" autocomplete="off">
                               <div class="handle"></div>

@@ -108,13 +108,10 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
                     <?php echo $raw_desc; ?>
                   </p>
 
-                  <!-- Dual CTA Buttons -->
+                  <!-- CTA Button -->
                   <div class="d-flex flex-wrap align-items-center gap-3" data-reveal="fade-up" data-reveal-delay="500">
                     <a class="hero-btn-primary" href="<?php echo $btn_url; ?>">
                       <span><?php echo $clean_btn; ?></span> <i class="fa fa-arrow-right ml-2"></i>
-                    </a>
-                    <a href="<?php echo base_url(); ?>about/company" class="btn--secondary px-4 py-2 rounded-pill fw-bold text-success d-inline-flex align-items-center justify-content-center">
-                      <span>Learn More</span> <i class="fa fa-angle-right ml-2"></i>
                     </a>
                   </div>
 
@@ -158,9 +155,6 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
                 <div class="d-flex flex-wrap align-items-center gap-3" data-reveal="fade-up" data-reveal-delay="500">
                   <a class="hero-btn-primary" href="<?php echo base_url(); ?>our-products">
                     <span>SHOP NOW</span> <i class="fa fa-arrow-right ml-2"></i>
-                  </a>
-                  <a href="<?php echo base_url(); ?>about/company" class="btn--secondary px-4 py-2 rounded-pill fw-bold text-success d-inline-flex align-items-center justify-content-center">
-                    <span>Learn More</span> <i class="fa fa-angle-right ml-1"></i>
                   </a>
                 </div>
                 <div class="hero-badge-group" data-reveal="fade-up" data-reveal-delay="600">
@@ -379,36 +373,49 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
           </div>
         </div>
 
-        <!-- Right Side Rich Content -->
+        <!-- Right Side Rich Content (Dynamic from Admin -> Manufacturing Section) -->
         <div class="col-lg-7 col-md-12" data-reveal="fade-left" data-reveal-delay="200">
           <div class="manufacturing-content-box">
             <div class="manufacturing-eyebrow-tag">
-              <i class="fa fa-leaf"></i> 100% Herbal Products & Private Label Manufacturer
+              <i class="fa fa-leaf"></i> <?php echo htmlspecialchars(!empty($mfg['badge_title']) ? $mfg['badge_title'] : '100% Herbal Products & Private Label Manufacturer'); ?>
             </div>
 
             <h2 class="manufacturing-main-title">
-              Third Party & Custom Product Manufacturing
+              <?php echo htmlspecialchars(!empty($mfg['main_heading']) ? $mfg['main_heading'] : 'Third Party & Custom Product Manufacturing'); ?>
             </h2>
 
+            <?php if (!empty($mfg['sub_heading'])) { ?>
+              <p class="text-success fw-semibold mb-2" style="font-size: 15px;"><?php echo htmlspecialchars($mfg['sub_heading']); ?></p>
+            <?php } ?>
+
             <p class="manufacturing-lead-desc">
-              We, <strong>Venus Products</strong> (Established 1987), are a leading GMP Certified Sole Proprietorship firm instrumental in manufacturing and wholesaling a comprehensive assortment of <strong>Herbal Hair Products, Ayurvedic Syrups, Tablets, Churans</strong>, and ointments across India and international markets.
+              <?php if (!empty($mfg['content_p1'])) {
+                echo nl2br(htmlspecialchars($mfg['content_p1']));
+              } else { ?>
+                We, <strong>Venus Products</strong> (Established 1987), are a leading GMP Certified Sole Proprietorship firm instrumental in manufacturing and wholesaling a comprehensive assortment of <strong>Herbal Hair Products, Ayurvedic Syrups, Tablets, Churans</strong>, and ointments across India and international markets.
+              <?php } ?>
             </p>
+            <?php if (!empty($mfg['content_p2'])) { ?>
+              <p class="manufacturing-lead-desc" style="margin-top: -12px;">
+                <?php echo nl2br(htmlspecialchars($mfg['content_p2'])); ?>
+              </p>
+            <?php } ?>
 
             <!-- 4 Pillars Feature Grid -->
             <div class="manufacturing-features-grid">
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="100">
                 <div class="feature-icon-box"><i class="fa fa-check-circle"></i></div>
                 <div>
-                  <h5>FDA Approved Formulations</h5>
-                  <p>Complying with strict allopathic protocols, toxicity & stability studies.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar1_title']) ? $mfg['pillar1_title'] : 'FDA Approved Formulations'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar1_desc']) ? $mfg['pillar1_desc'] : 'Complying with strict allopathic protocols, toxicity & stability studies.'); ?></p>
                 </div>
               </div>
               
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="200">
                 <div class="feature-icon-box"><i class="fa fa-flask"></i></div>
                 <div>
-                  <h5>Scientific R&D Excellence</h5>
-                  <p>Average 6 to 8 years of research & hospital clinical trials per product.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar2_title']) ? $mfg['pillar2_title'] : 'Scientific R&D Excellence'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar2_desc']) ? $mfg['pillar2_desc'] : 'Average 6 to 8 years of research & hospital clinical trials per product.'); ?></p>
                 </div>
               </div>
 
@@ -432,20 +439,20 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
             <!-- Counter Stats Bar -->
             <div class="manufacturing-stats-container" data-reveal="fade-up" data-reveal-delay="300">
               <div class="stat-counter-block">
-                <span class="stat-number">500+</span>
-                <span class="stat-label">Satisfied Clients</span>
+                <span class="stat-number"><?php echo htmlspecialchars(!empty($mfg['stat1_val']) ? $mfg['stat1_val'] : '500+'); ?></span>
+                <span class="stat-label"><?php echo htmlspecialchars(!empty($mfg['stat1_label']) ? $mfg['stat1_label'] : 'Satisfied Clients'); ?></span>
               </div>
               <div class="stat-counter-block">
-                <span class="stat-number">200+</span>
-                <span class="stat-label">Herbal Formulations</span>
+                <span class="stat-number"><?php echo htmlspecialchars(!empty($mfg['stat2_val']) ? $mfg['stat2_val'] : '200+'); ?></span>
+                <span class="stat-label"><?php echo htmlspecialchars(!empty($mfg['stat2_label']) ? $mfg['stat2_label'] : 'Herbal Formulations'); ?></span>
               </div>
               <div class="stat-counter-block">
-                <span class="stat-number">35+</span>
-                <span class="stat-label">Years of Trust</span>
+                <span class="stat-number"><?php echo htmlspecialchars(!empty($mfg['stat3_val']) ? $mfg['stat3_val'] : '35+'); ?></span>
+                <span class="stat-label"><?php echo htmlspecialchars(!empty($mfg['stat3_label']) ? $mfg['stat3_label'] : 'Years of Trust'); ?></span>
               </div>
               <div class="stat-counter-block">
-                <span class="stat-number">100%</span>
-                <span class="stat-label">GMP Quality</span>
+                <span class="stat-number"><?php echo htmlspecialchars(!empty($mfg['stat4_val']) ? $mfg['stat4_val'] : '100%'); ?></span>
+                <span class="stat-label"><?php echo htmlspecialchars(!empty($mfg['stat4_label']) ? $mfg['stat4_label'] : 'GMP Quality'); ?></span>
               </div>
             </div>
 
@@ -605,79 +612,6 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
   </section>
   <!-- What Our Customers Say Section End -->
 
-  <!-- Follow Us on Instagram Section Start -->
-  <section class="instagram-section">
-    <div class="container">
-      <div class="instagram-header" data-reveal="fade-up" data-reveal-delay="100">
-        <div class="instagram-title-box">
-          <h2>Follow Us on Instagram</h2>
-          <p>Get daily health tips, herbal recipes & wellness updates.</p>
-        </div>
-        <?php 
-          $raw_ig = !empty($WebsiteInformation['instagram']) ? $WebsiteInformation['instagram'] : 'https://www.instagram.com/venusproducts';
-          $ig_url = (strpos($raw_ig, 'http') === 0) ? $raw_ig : ('https://' . ltrim($raw_ig, '/'));
-          $path = trim(parse_url($ig_url, PHP_URL_PATH) ?? '', '/');
-          $raw_h = ltrim($path, '@');
-          if (empty($raw_h) || $raw_h == 'www.instagram.com') {
-            $raw_h = 'venusproducts';
-            $ig_url = 'https://www.instagram.com/venusproducts';
-          } else {
-            $ig_url = 'https://www.instagram.com/' . $raw_h;
-          }
-          $ig_handle = '@' . $raw_h;
-        ?>
-        <a href="<?php echo $ig_url; ?>" target="_blank" rel="noopener noreferrer" class="instagram-follow-btn">
-          <i class="fa fa-instagram"></i> Follow <?php echo $ig_handle; ?>
-        </a>
-      </div>
-
-      <div class="instagram-grid" data-reveal="scale-up" data-reveal-delay="200">
-        <?php 
-        $photos = !empty($InstagramPhotos) ? $InstagramPhotos : array();
-        if (count($photos) < 7) {
-          $prod_imgs = $this->Crud_Model->getDatafromtable('product_image');
-          if (!empty($prod_imgs)) {
-            foreach ($prod_imgs as $pi) {
-              if (count($photos) >= 7) break;
-              $photos[] = array('image_name' => $pi['image_name'], 'is_product' => true);
-            }
-          }
-        }
-        
-        $displayed_count = 0;
-        foreach ($photos as $pitem) {
-          if ($displayed_count >= 7) break;
-          $img_src = '';
-          if (!empty($pitem['image_name'])) {
-            if (!empty($pitem['is_product'])) {
-              $img_src = base_url().'uploads/product/thumbnails/'.$pitem['image_name'];
-            } else {
-              $img_src = base_url().'uploads/photo/thumb/'.$pitem['image_name'];
-              if (!file_exists(FCPATH.'uploads/photo/thumb/'.$pitem['image_name'])) {
-                $img_src = base_url().'uploads/photo/'.$pitem['image_name'];
-              }
-            }
-          }
-          if (empty($img_src)) continue;
-          $displayed_count++;
-        ?>
-        <div class="instagram-item">
-          <img src="<?php echo $img_src; ?>" alt="Venus Instagram Post" loading="lazy">
-          <a href="<?php echo $ig_url; ?>" target="_blank" class="instagram-overlay">
-            <i class="fa fa-instagram"></i>
-          </a>
-        </div>
-        <?php } ?>
-      </div>
-    </div>
-  </section>
-  <!-- Follow Us on Instagram Section End -->
-
-   <!-- Newsletter Start-->
-	<?php $this->load->view('common/newsletter.php');?>
-  <!-- Newsletter End -->
-  
-  
   <!-- Our Feature Section Start -->
 	<?php $this->load->view('common/features.php');?>
   <!-- Our Feature Section End -->

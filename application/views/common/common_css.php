@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="<?php echo  base_url(); ?>assest/frontend/css/plugins/magnific-popup.css">
 <!-- Style CSS -->
 <link rel="stylesheet" href="<?php echo  base_url(); ?>assest/frontend/css/style.css">
+<!-- Mobile Responsive CSS (must load after style.css to override) -->
+<link rel="stylesheet" href="<?php echo  base_url(); ?>assest/frontend/css/mobile-responsive.css">
 <style type="text/css">
 /* ==========================================================================
    GLOBAL AYURVEDIC EMERALD & HERBAL GOLD THEME SYSTEM

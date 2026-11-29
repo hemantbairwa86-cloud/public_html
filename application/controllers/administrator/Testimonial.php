@@ -46,6 +46,7 @@ class Testimonial extends MY_Controller {
 					$homepage = 0;
 				}
 				$data['homepage']= $homepage;
+				$data['status'] = 1;
 				$data['image'] = $this->input->post('cover_image');
 				$this->Crud_Model->InsertData('testimonial',$data);
 				$this->session->set_flashdata('success', 'Testimonial Inserted Successfully.');

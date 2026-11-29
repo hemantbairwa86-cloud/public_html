@@ -65,13 +65,15 @@
       </div>
     </li>
 
-    <!-- 7. Website / Slider (Slider, Subscription, Counter) -->
-    <li class="nav-item <?php if($curr_p == 'slider' || $curr_p == 'subscription' || $curr_p == 'counter'){ echo 'active'; } ?>"> 
-      <a class="nav-link" data-toggle="collapse" href="#website-layouts" aria-expanded="<?php echo ($curr_p == 'slider' || $curr_p == 'subscription' || $curr_p == 'counter') ? 'true' : 'false'; ?>" aria-controls="website-layouts"> <i class="fa fa-globe menu-icon"></i> <span class="menu-title">Website / Slider</span> <i class="menu-arrow"></i> </a>
-      <div class="collapse <?php if($curr_p == 'slider' || $curr_p == 'subscription' || $curr_p == 'counter'){ echo 'show'; } ?>" id="website-layouts">
+    <!-- 7. Website / Slider (Slider, Manufacturing, Combo Offers, About Company, Subscription, Counter) -->
+    <li class="nav-item <?php if($curr_p == 'slider' || $curr_p == 'manufacturing' || $curr_p == 'combo' || $curr_p == 'about_company' || $curr_p == 'subscription' || $curr_p == 'counter'){ echo 'active'; } ?>"> 
+      <a class="nav-link" data-toggle="collapse" href="#website-layouts" aria-expanded="<?php echo ($curr_p == 'slider' || $curr_p == 'manufacturing' || $curr_p == 'combo' || $curr_p == 'about_company' || $curr_p == 'subscription' || $curr_p == 'counter') ? 'true' : 'false'; ?>" aria-controls="website-layouts"> <i class="fa fa-globe menu-icon"></i> <span class="menu-title">Website / Slider</span> <i class="menu-arrow"></i> </a>
+      <div class="collapse <?php if($curr_p == 'slider' || $curr_p == 'manufacturing' || $curr_p == 'combo' || $curr_p == 'about_company' || $curr_p == 'subscription' || $curr_p == 'counter'){ echo 'show'; } ?>" id="website-layouts">
         <ul class="nav flex-column sub-menu">
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'slider'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/slider">Slider</a></li>
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'manufacturing'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/manufacturing">Manufacturing Section</a></li>
+          <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'combo'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/combo">Combo Offers</a></li>
+          <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'about_company'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/about_company">About Company</a></li>
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'subscription'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/subscription">Subscription</a></li>
           <li class="nav-item"> <a class="nav-link <?php if($curr_p == 'counter'){ echo 'active'; } ?>" href="<?php echo base_url(); ?>administrator/counter">Counter</a></li>
         </ul>

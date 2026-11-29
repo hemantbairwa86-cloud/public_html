@@ -3,10 +3,10 @@
     <div class="row g-3">
       <div class="col-lg-3 col-md-6 col-sm-6" data-reveal="fade-up" data-reveal-delay="100">
         <div class="single-feature-item">
-          <div class="feature-icon feature-icon-1"> <i class="fa fa-truck"></i> </div>
+          <div class="feature-icon feature-icon-1"> <i class="fa fa-globe"></i> </div>
           <div class="feature-content">
-            <h6 class="title">Free Shipping</h6>
-            <p class="description">On Orders Above ₹499 Across India</p>
+            <h6 class="title">Global Shipping</h6>
+            <p class="description">Shipping Available Globally Everywhere</p>
           </div>
         </div>
       </div>

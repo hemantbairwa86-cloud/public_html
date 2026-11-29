@@ -85,10 +85,10 @@
       </div>
 
       <div class="vp-trust-feature-item">
-        <div class="vp-trust-icon-circle"><i class="fa fa-truck"></i></div>
+        <div class="vp-trust-icon-circle"><i class="fa fa-globe"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Fast & Reliable Delivery</span>
-          <span class="desc">Across India</span>
+          <span class="title">Global Shipping</span>
+          <span class="desc">Available Everywhere Worldwide</span>
         </div>
       </div>
 

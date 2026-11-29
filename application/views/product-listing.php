@@ -56,6 +56,12 @@
         
         <!-- Left Sidebar Widgets -->
         <div class="col-lg-3 col-12 sidebar widget-area-side left-sidebar order-2 order-lg-1">
+          <!-- Mobile Filter Toggle Button (hidden on desktop) -->
+          <button class="vp-mobile-filter-toggle d-lg-none" type="button">
+            <i class="fa fa-sliders"></i> Show Filters
+          </button>
+          <!-- Collapsible wrapper on mobile -->
+          <div class="vp-sidebar-collapsible">
           <!-- Categories Widget -->
           <div class="vp-sidebar-card" data-reveal="fade-right" data-reveal-delay="100">
             <h5 class="vp-sidebar-title">
@@ -96,6 +102,7 @@
               <?php } ?>
             </div>            
           </div>
+          </div><!-- /.vp-sidebar-collapsible -->
         </div>
 
         <!-- Right Product Grid Area -->

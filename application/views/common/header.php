@@ -29,8 +29,16 @@
   padding: 16px 0;
   border-bottom: 1px solid #f0f2f5;
 }
+.vp-logo a {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+.vp-logo a:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 4px 12px rgba(15, 74, 41, 0.16));
+}
 .vp-logo img {
-  max-height: 52px;
+  max-height: 54px;
   width: auto;
 }
 
@@ -240,7 +248,7 @@
           <i class="fa fa-leaf text-warning mr-1"></i> Trusted Ayurvedic Products Since 1987
         </div>
         <div class="top-announcement-right">
-          <span>Free Shipping on Orders Above ₹499</span>
+          <span><i class="fa fa-globe mr-1"></i> Shipping Available Globally</span>
           <span class="sep">|</span>
           <a href="tel:<?php echo FIRM_MOBILE ; ?>"><i class="fa fa-phone mr-1"></i> <?php echo FIRM_MOBILE ; ?></a>
           <span class="sep">|</span>

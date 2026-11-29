@@ -97,7 +97,7 @@
                           <div class="row mb-4">
                           <div class="chiller_cb">
                             <input id="myCheckbox" type="checkbox" name="home_page" <?php echo $check; ?>>
-                            <label for="myCheckbox">Display as Trending Review ?</label>
+                            <label for="myCheckbox">Display on Home Page (What Our Customers Say) ?</label>
                             <span></span> </div>
                         </div>	
                           

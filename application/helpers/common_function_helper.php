@@ -860,10 +860,164 @@ function ManufacturingSectionDetails()
     return $res;
 }
 
+function AboutCompanyDetails()
+{
+    $ci = &get_instance();
+    if (!$ci->db->table_exists('about_company')) {
+        $ci->db->query("CREATE TABLE IF NOT EXISTS `about_company` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `hero_badge` varchar(255) DEFAULT 'Authentic Swadeshi Ayurveda Since 1987',
+          `hero_title` varchar(255) DEFAULT 'About Venus Products',
+          `story_badge` varchar(255) DEFAULT '100% Herbal & Ayurvedic Products',
+          `story_heading` varchar(255) DEFAULT 'Venus Products — GMP Certified Wellness Pioneer',
+          `story_p1` text DEFAULT NULL,
+          `story_p2` text DEFAULT NULL,
+          `story_p3` text DEFAULT NULL,
+          `story_image` varchar(255) DEFAULT 'third-party.jpg',
+          `image_badge_text` varchar(150) DEFAULT 'GMP Certified • Est. 1987',
+          `highlight_1` varchar(100) DEFAULT '6–8 Years Clinical R&D',
+          `highlight_2` varchar(100) DEFAULT 'FDA Approved Formulations',
+          `highlight_3` varchar(100) DEFAULT 'Pan-India & Global Exports',
+          `vision_title` varchar(150) DEFAULT 'Our Vision',
+          `vision_p1` text DEFAULT NULL,
+          `vision_p2` text DEFAULT NULL,
+          `mission_title` varchar(150) DEFAULT 'Our Mission',
+          `mission_p1` text DEFAULT NULL,
+          `mission_pillar_intro` varchar(255) DEFAULT 'With the theme of Atmanirbhar Bharat, we stand firm on two pillars:',
+          `mission_pillar_1` varchar(100) DEFAULT 'Swadeshi',
+          `mission_pillar_2` varchar(100) DEFAULT '100% Natural',
+          `mission_footer` varchar(255) DEFAULT 'Our commitment is to work towards the betterment of Human Life through the goodness of Ayurveda.',
+          `updated_at` datetime DEFAULT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");
+    }
+
+    $res = $ci->db->from('about_company')->where('id', 1)->get()->row_array();
+    if (empty($res)) {
+        $default_data = array(
+            'id'                   => 1,
+            'hero_badge'           => 'Authentic Swadeshi Ayurveda Since 1987',
+            'hero_title'           => 'About Venus Products',
+            'story_badge'          => '100% Herbal & Ayurvedic Products',
+            'story_heading'        => 'Venus Products — GMP Certified Wellness Pioneer',
+            'story_p1'             => 'We, Venus Products, are a Sole Proprietorship Firm established in 1987, instrumental in manufacturing and wholesaling a comprehensive assortment of Herbal Hair Products, Ayurvedic Syrups, Ayurvedic Tablets, Ayurvedic Churans, and ointments across India and international markets.',
+            'story_p2'             => 'We have forayed into the Pharmaceutical Industry with a noble vision of serving mankind with highly effective Herbal Ayurvedic Medicines. Our formulations — including Herbal Hair Growth Products, Arthritis Oil & Capsule, Cough Syrup, Urinary Stone Syrup, Liver Tonic, Family Health Tonic, Gastritis Syrup & Capsule, and Piles Capsule — undergo stringent quality testing for effectiveness, purity, and safety.',
+            'story_p3'             => 'Our products conform to allopathic protocols of drug development — from toxicity and stability studies to Phase I–IV clinical studies, with an average of 6 to 8 years of research and clinical trials at leading hospitals.',
+            'story_image'          => 'third-party.jpg',
+            'image_badge_text'     => 'GMP Certified • Est. 1987',
+            'highlight_1'          => '6–8 Years Clinical R&D',
+            'highlight_2'          => 'FDA Approved Formulations',
+            'highlight_3'          => 'Pan-India & Global Exports',
+            'vision_title'         => 'Our Vision',
+            'vision_p1'            => 'At Venus Products we honor ourselves with our supreme ability to provide quality Ayurvedic products for our customers and clients. We only manufacture Ayurvedic products that are approved by FDA and manufactured under the best techniques.',
+            'vision_p2'            => 'With the help of our extremely qualified and skilled R&D team, we offer an exclusive range of effective, affordable, and safest Ayurvedic products — making us one of the top Ayurvedic manufacturers in Gujarat and India.',
+            'mission_title'        => 'Our Mission',
+            'mission_p1'           => 'Venus Products offers a one-stop solution to all those willing to take a shot at entrepreneurship in healthcare. We firmly believe in creating job opportunities and making authentic Ayurvedic products accessible to as many people as possible.',
+            'mission_pillar_intro' => 'With the theme of Atmanirbhar Bharat, we stand firm on two pillars:',
+            'mission_pillar_1'     => 'Swadeshi',
+            'mission_pillar_2'     => '100% Natural',
+            'mission_footer'       => 'Our commitment is to work towards the betterment of Human Life through the goodness of Ayurveda.',
+            'updated_at'           => date('Y-m-d H:i:s')
+        );
+        $ci->db->insert('about_company', $default_data);
+        $res = $ci->db->from('about_company')->where('id', 1)->get()->row_array();
+    }
+    return $res;
+}
+
+function EnsureComboOffersTable()
+{
+    $ci = &get_instance();
+    if (!$ci->db->table_exists('combo_offers')) {
+        $ci->db->query("CREATE TABLE IF NOT EXISTS `combo_offers` (
+          `id` int(11) NOT NULL AUTO_INCREMENT,
+          `title` varchar(255) NOT NULL,
+          `subtitle` varchar(255) DEFAULT NULL,
+          `product1_id` int(11) NOT NULL,
+          `product2_id` int(11) NOT NULL,
+          `combo_price` decimal(10,2) NOT NULL DEFAULT 0.00,
+          `old_price` decimal(10,2) DEFAULT 0.00,
+          `sort_order` int(11) DEFAULT 0,
+          `status` tinyint(1) DEFAULT 1,
+          `created_at` datetime DEFAULT current_timestamp(),
+          `updated_at` datetime DEFAULT NULL,
+          PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8;");
+    }
+}
+
 function SpecialComboOffers()
 {
     $ci = &get_instance();
-    // Try fetching products to form dynamic real combos
+    EnsureComboOffersTable();
+
+    // 1. Check Admin-managed dynamic combos first
+    $admin_combos = $ci->db->from('combo_offers')
+                           ->where('status', 1)
+                           ->order_by('sort_order', 'ASC')
+                           ->order_by('id', 'DESC')
+                           ->get()
+                           ->result_array();
+
+    $combos = array();
+    if (!empty($admin_combos)) {
+        foreach ($admin_combos as $ac) {
+            $p1 = $ci->db->select('p.*, c.slug as cate_slug')
+                         ->from('product p')
+                         ->join('category c', 'c.id=p.collectiontype', 'LEFT')
+                         ->where('p.id', $ac['product1_id'])
+                         ->get()->row_array();
+            $p2 = $ci->db->select('p.*, c.slug as cate_slug')
+                         ->from('product p')
+                         ->join('category c', 'c.id=p.collectiontype', 'LEFT')
+                         ->where('p.id', $ac['product2_id'])
+                         ->get()->row_array();
+
+            if (empty($p1) || empty($p2)) {
+                continue;
+            }
+
+            $img1_rec = $ci->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p1['id']), 'ASC');
+            $img2_rec = $ci->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p2['id']), 'ASC');
+
+            $img1 = !empty($img1_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img1_rec[0]['image_name'] : base_url().'assest/frontend/images/products/product-image-1-1.jpg';
+            $img2 = !empty($img2_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img2_rec[0]['image_name'] : base_url().'assest/frontend/images/products/product-image-2-1.jpg';
+
+            $price1_rec = $ci->Crud_Model->getDatafromtablewhere('product_price', array('product_id' => $p1['id']), 'ASC');
+            $price2_rec = $ci->Crud_Model->getDatafromtablewhere('product_price', array('product_id' => $p2['id']), 'ASC');
+
+            $p1_price = (!empty($price1_rec[0]['new_price']) && (float)$price1_rec[0]['new_price'] > 0) ? (float)$price1_rec[0]['new_price'] : 200;
+            $p2_price = (!empty($price2_rec[0]['new_price']) && (float)$price2_rec[0]['new_price'] > 0) ? (float)$price2_rec[0]['new_price'] : 200;
+
+            $combo_new = (float)$ac['combo_price'];
+            $combo_old = (!empty($ac['old_price']) && (float)$ac['old_price'] > $combo_new) ? (float)$ac['old_price'] : round($p1_price + $p2_price);
+            if ($combo_old <= $combo_new) {
+                $combo_old = round($combo_new * 1.25);
+            }
+            $save = max(0, $combo_old - $combo_new);
+
+            $sub = !empty($ac['subtitle']) ? trim($ac['subtitle']) : (trim($p1['name']) . ' + ' . trim($p2['name']));
+
+            $combos[] = array(
+                'id'           => $ac['id'],
+                'title'        => $ac['title'],
+                'subtitle'     => $sub,
+                'price'        => $combo_new,
+                'old_price'    => $combo_old,
+                'save_amount'  => $save,
+                'img1'         => $img1,
+                'img2'         => $img2,
+                'prod1_url'    => base_url().'product/'.$p1['cate_slug'].'/'.$p1['slug'],
+                'prod2_url'    => base_url().'product/'.$p2['cate_slug'].'/'.$p2['slug'],
+                'is_admin'     => true
+            );
+        }
+        if (!empty($combos)) {
+            return $combos;
+        }
+    }
+
+    // 2. Fallback: auto-pair active products if no admin combos are configured
     $all_products = $ci->db->select('p.*, c.slug as cate_slug')
                            ->from('product p')
                            ->join('category c', 'c.id=p.collectiontype', 'LEFT')

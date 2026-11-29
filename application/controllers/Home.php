@@ -85,22 +85,23 @@ class Home extends MY_Controller {
         }
         $this->data['products_best'] =$product_best;
 
-        // Fetch dynamic customer testimonials
-        $testimonials = $this->Crud_Model->getDatafromtablewhere('testimonial', array('status' => 1), 'DESC');
-        if (empty($testimonials)) {
-            $reviews = $this->Crud_Model->getDatafromtablewhere('product_reviews', array('status' => 1), 'DESC');
-            if (!empty($reviews)) {
-                $testimonials = array();
-                foreach ($reviews as $rev) {
-                    $testimonials[] = array(
-                        'name'    => !empty($rev['full_name']) ? $rev['full_name'] : 'Valued Customer',
-                        'city'    => !empty($rev['city']) ? $rev['city'] : '',
-                        'desc'    => !empty($rev['review']) ? $rev['review'] : (!empty($rev['description']) ? $rev['description'] : ''),
-                        'rating'  => !empty($rev['rating']) ? $rev['rating'] : 5,
-                        'image'   => ''
-                    );
-                }
+        // Fetch dynamic admin-approved customer reviews (product_reviews where status = 1)
+        $testimonials = array();
+        $reviews = $this->Crud_Model->getDatafromtablewhere('product_reviews', array('status' => 1), 'DESC');
+        if (!empty($reviews)) {
+            foreach ($reviews as $rev) {
+                $testimonials[] = array(
+                    'name'    => !empty($rev['full_name']) ? $rev['full_name'] : 'Valued Customer',
+                    'city'    => !empty($rev['city']) ? $rev['city'] : '',
+                    'desc'    => !empty($rev['review']) ? $rev['review'] : (!empty($rev['description']) ? $rev['description'] : ''),
+                    'rating'  => !empty($rev['rating']) ? (int)$rev['rating'] : 5,
+                    'image'   => ''
+                );
             }
+        }
+        // Fallback to admin-selected homepage testimonials only if no approved product reviews exist
+        if (empty($testimonials)) {
+            $testimonials = $this->Crud_Model->getDatafromtablewhere('testimonial', array('status' => 1, 'homepage' => 1), 'DESC');
         }
         $this->data['Testimonials'] = $testimonials;
 
