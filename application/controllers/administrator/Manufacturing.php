@@ -60,6 +60,13 @@ class Manufacturing extends MY_Controller {
                     }
                 }
 
+                foreach ($update_data as $col => $val) {
+                    if (!$this->db->field_exists($col, 'manufacturing_section')) {
+                        $type = (strpos($col, 'content_') === 0 || strpos($col, '_desc') !== false) ? 'TEXT NULL' : ($col === 'status' ? 'TINYINT(1) DEFAULT 1' : ($col === 'updated_at' ? 'DATETIME NULL' : 'VARCHAR(255) NULL'));
+                        $this->db->query("ALTER TABLE `manufacturing_section` ADD COLUMN `{$col}` {$type}");
+                    }
+                }
+
                 $this->db->where('id', 1);
                 $this->db->update('manufacturing_section', $update_data);
 

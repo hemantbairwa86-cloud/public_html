@@ -160,14 +160,51 @@
                   </div>
                 </div>
 
+                <div class="row">
+                  <div class="col-6 form-group">
+                    <label class="font-weight-bold">Pillar 3 Title</label>
+                    <input type="text" class="form-control" name="pillar3_title" value="<?php echo htmlspecialchars($mfg['pillar3_title'] ?? 'Herbal Ingredients'); ?>">
+                  </div>
+                  <div class="col-6 form-group">
+                    <label class="font-weight-bold">Pillar 3 Description</label>
+                    <input type="text" class="form-control" name="pillar3_desc" value="<?php echo htmlspecialchars($mfg['pillar3_desc'] ?? 'Carefully selected ingredients for Ayurvedic and herbal formulations.'); ?>">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-6 form-group">
+                    <label class="font-weight-bold">Pillar 4 Title</label>
+                    <input type="text" class="form-control" name="pillar4_title" value="<?php echo htmlspecialchars($mfg['pillar4_title'] ?? 'Complete Manufacturing Solutions'); ?>">
+                  </div>
+                  <div class="col-6 form-group">
+                    <label class="font-weight-bold">Pillar 4 Description</label>
+                    <input type="text" class="form-control" name="pillar4_desc" value="<?php echo htmlspecialchars($mfg['pillar4_desc'] ?? 'From formulation and manufacturing to packaging and private labelling.'); ?>">
+                  </div>
+                </div>
+
                 <div class="form-group">
                   <label class="font-weight-bold">Banner Image</label>
-                  <input type="file" name="image" class="form-control-file mb-2">
+                  <input type="file" name="image" id="mfg_image_input" accept="image/*" class="form-control-file mb-2">
+                  <small class="d-block text-muted mb-1">Banner Preview:</small>
                   <?php if (!empty($mfg['image'])) { ?>
-                    <small class="d-block text-muted mb-1">Current Banner:</small>
-                    <img src="<?php echo base_url(); ?><?php echo (strpos($mfg['image'], '/') !== false || file_exists('./uploads/banners/'.$mfg['image'])) ? 'uploads/banners/'.$mfg['image'] : 'assest/frontend/images/banners/about.jpg'; ?>" style="max-height: 100px; border-radius: 8px; border: 1px solid #ccc;">
+                    <img id="mfg_image_preview" src="<?php echo base_url(); ?><?php echo (strpos($mfg['image'], '/') !== false || file_exists('./uploads/banners/'.$mfg['image'])) ? 'uploads/banners/'.$mfg['image'] : 'assest/frontend/images/banners/about.jpg'; ?>" style="max-height: 120px; border-radius: 8px; border: 1px solid #ccc;">
+                  <?php } else { ?>
+                    <img id="mfg_image_preview" src="" style="display:none; max-height: 120px; border-radius: 8px; border: 1px solid #ccc;">
                   <?php } ?>
                 </div>
+                <script>
+                  document.getElementById('mfg_image_input').addEventListener('change', function(e) {
+                    var file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    var reader = new FileReader();
+                    reader.onload = function(ev) {
+                      var img = document.getElementById('mfg_image_preview');
+                      img.src = ev.target.result;
+                      img.style.display = 'inline-block';
+                    };
+                    reader.readAsDataURL(file);
+                  });
+                </script>
 
                 <hr>
                 <button type="submit" class="btn btn-success btn-lg float-right"><i class="fa fa-save mr-1"></i> Save Changes</button>
