@@ -215,7 +215,7 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
       <div class="bestsellers-header-wrap">
         <div>
           <h2 class="bestsellers-section-title">Best Sellers</h2>
-          <p class="bestsellers-section-subtitle">🌿 Our most loved Ayurvedic formulations — Crafted for pure wellness</p>
+          <p class="bestsellers-section-subtitle">🌿 Our most Popular Ayurvedic Formulations, Trusted For Ayurvedic Wellness</p>
         </div>
         <a href="<?php echo base_url('our-products'); ?>" class="bestsellers-view-all-link">
           <span>View All Products</span> <i class="fa fa-arrow-right"></i>
@@ -406,32 +406,32 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="100">
                 <div class="feature-icon-box"><i class="fa fa-check-circle"></i></div>
                 <div>
-                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar1_title']) ? $mfg['pillar1_title'] : 'FDA Approved Formulations'); ?></h5>
-                  <p><?php echo htmlspecialchars(!empty($mfg['pillar1_desc']) ? $mfg['pillar1_desc'] : 'Complying with strict allopathic protocols, toxicity & stability studies.'); ?></p>
+                  <h5>Quality &amp; Compliance</h5>
+                  <p>Manufacturing processes following applicable GMP and AYUSH regulatory requirements.</p>
                 </div>
               </div>
               
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="200">
                 <div class="feature-icon-box"><i class="fa fa-flask"></i></div>
                 <div>
-                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar2_title']) ? $mfg['pillar2_title'] : 'Scientific R&D Excellence'); ?></h5>
-                  <p><?php echo htmlspecialchars(!empty($mfg['pillar2_desc']) ? $mfg['pillar2_desc'] : 'Average 6 to 8 years of research & hospital clinical trials per product.'); ?></p>
+                  <h5>Product Development</h5>
+                  <p>Support in formulation development and product customization.</p>
                 </div>
               </div>
 
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="300">
                 <div class="feature-icon-box"><i class="fa fa-heart"></i></div>
                 <div>
-                  <h5>Swadeshi & Natural Pillars</h5>
-                  <p>Supporting Atmanirbhar Bharat with 100% pure herbal ingredients.</p>
+                  <h5>Herbal Ingredients</h5>
+                  <p>Carefully selected ingredients for Ayurvedic and herbal formulations.</p>
                 </div>
               </div>
 
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="400">
                 <div class="feature-icon-box"><i class="fa fa-cogs"></i></div>
                 <div>
-                  <h5>Turnkey Entrepreneurship</h5>
-                  <p>One-stop contract manufacturing partner for new & growing brands.</p>
+                  <h5>Complete Manufacturing Solutions</h5>
+                  <p>From formulation and manufacturing to packaging and private labelling.</p>
                 </div>
               </div>
             </div>
@@ -459,10 +459,10 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
             <!-- Action Buttons -->
             <div class="manufacturing-actions-wrap" data-reveal="fade-up" data-reveal-delay="400">
               <a href="<?php echo base_url('third-party-manufacturing'); ?>" class="btn-manufacturing-primary">
-                <span>Third Party Manufacturing</span> <i class="fa fa-arrow-right"></i>
+                <span>Explore Third Party Manufacturing</span> <i class="fa fa-arrow-right"></i>
               </a>
-              <a href="<?php echo base_url('product-manufacturing'); ?>" class="btn-manufacturing-secondary">
-                <span>Product Manufacturing</span> <i class="fa fa-arrow-right"></i>
+              <a href="<?php echo base_url('contact'); ?>" class="btn-manufacturing-secondary">
+                <span>Request a Manufacturing Quote</span> <i class="fa fa-arrow-right"></i>
               </a>
             </div>
 

@@ -97,42 +97,73 @@ $('#txt_search_mob').keypress(function(event){
     }
 });
 
-function add_to_cart(product_id,product_weight_id,qty,cart_row_id,p_flag)
+function vpShowCartToast(title, msg, isError)
 {
-    var qty_val = $('#quantity_'+cart_row_id).val();
-    if(qty_val > 0)
-    {
-        qty = qty_val;
+    var existing = document.getElementById('vp-cart-toast');
+    if (existing) existing.remove();
+
+    if (!document.getElementById('vp-cart-toast-style')) {
+        var st = document.createElement('style');
+        st.id = 'vp-cart-toast-style';
+        st.textContent = ''
+            + '#vp-cart-toast{position:fixed;top:24px;right:24px;z-index:99999;min-width:290px;max-width:360px;background:#ffffff;border-radius:14px;box-shadow:0 14px 36px rgba(15,74,41,0.22);border:1.5px solid #0f4a29;overflow:hidden;animation:vpToastIn 0.35s cubic-bezier(0.16,1,0.3,1);font-family:"Inter",sans-serif;}'
+            + '#vp-cart-toast.vp-toast-err{border-color:#dc2626;}'
+            + '.vp-toast-body{display:flex;align-items:center;gap:12px;padding:14px 16px;}'
+            + '.vp-toast-icon{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0f4a29,#186e3c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}'
+            + '.vp-toast-err .vp-toast-icon{background:#dc2626;}'
+            + '.vp-toast-title{font-size:14px;font-weight:700;color:#0f172a;margin:0 0 2px 0;}'
+            + '.vp-toast-msg{font-size:12.5px;color:#475569;margin:0;}'
+            + '.vp-toast-bar{height:3px;background:linear-gradient(90deg,#0f4a29,#f59e0b);width:100%;animation:vpToastBar 2.6s linear forwards;}'
+            + '.vp-toast-err .vp-toast-bar{background:#dc2626;}'
+            + '@keyframes vpToastIn{from{opacity:0;transform:translateX(40px) scale(0.96);}to{opacity:1;transform:translateX(0) scale(1);}}'
+            + '@keyframes vpToastBar{from{width:100%;}to{width:0%;}}'
+            + '@media(max-width:575px){#vp-cart-toast{top:14px;right:12px;left:12px;max-width:none;}}';
+        document.head.appendChild(st);
     }
 
+    var toast = document.createElement('div');
+    toast.id = 'vp-cart-toast';
+    if (isError) toast.className = 'vp-toast-err';
+    toast.innerHTML = '<div class="vp-toast-body">'
+        + '<div class="vp-toast-icon"><i class="fa ' + (isError ? 'fa-times' : 'fa-check') + '"></i></div>'
+        + '<div><div class="vp-toast-title">' + title + '</div><div class="vp-toast-msg">' + msg + '</div></div>'
+        + '</div><div class="vp-toast-bar"></div>';
+    document.body.appendChild(toast);
+
+    setTimeout(function(){
+        if (toast && toast.parentNode) {
+            toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(30px)';
+            setTimeout(function(){ if (toast.parentNode) toast.remove(); }, 300);
+        }
+    }, 2600);
+}
+
+function add_to_cart(pid, qty_override, variation)
+{
+    var qty = qty_override ? qty_override : ($('#qty_btn_' + pid).val() || $('#quantity_' + pid).val() || 1);
+    qty = parseInt(qty, 10);
+    if (!qty || qty <= 0) { qty = 1; }
+
     $.ajax({  
-        url:APP_URL+"ajax/add_to_cart",  
-        method:"POST",  
-        data:{product_id:product_id,product_weight_id:product_weight_id,qty:qty,cart_row_id:cart_row_id,p_flag:p_flag},  
-        success:function(data){  
-            var d = JSON.parse(data);
-            if(d['error'] == 0)
+        url: APP_URL + "cart/add_to_cart",  
+        method: "POST",  
+        data: { pid: pid, qty: qty, variation: variation || '' },  
+        success: function(data){  
+            var d = typeof data === 'string' ? JSON.parse(data) : data;
+            if(d && d['error'] == 0)
             {
-                get_cart_data();
-                swal.fire(
-                {
-                    icon: 'success',
-                    title: 'Added!',
-                    text: d['msg'],
-                    showConfirmButton: false,
-                    timer: 1500
-                })
+                if (typeof get_cart_data === 'function') { get_cart_data(); }
+                vpShowCartToast('Added to Cart!', 'Product added to your cart successfully.', false);
+            }
+            else if(d && d['error'] == 2)
+            {
+                vpShowCartToast('Already in Cart!', d['msg'] || 'This product is already in your cart.', true);
             }
             else
             {
-                swal.fire(
-                {
-                    icon: 'error',
-                    title: 'Oops!',
-                    text: d['msg'],
-                    showConfirmButton: false,
-                    timer: 1500
-                })
+                vpShowCartToast('Oops!', 'Could not add product to cart.', true);
             }
         }
     });  
@@ -141,15 +172,25 @@ function add_to_cart(product_id,product_weight_id,qty,cart_row_id,p_flag)
 function get_cart_data()
 {
     $.ajax({  
-        url:APP_URL+"ajax/get_cart_data",  
-        method:"POST",  
-        data:{},  
-        success:function(data){  
-            $('#mini_cart_data').html(data);
-            var cnt = $('.header_min_cart_count').first().text();
-            $('.header_min_cart_count').text(cnt);
-            /* update bottom nav badge too */
-            $('.vp-bottom-nav-badge').text(cnt);
+        url: APP_URL + "cart/get_cart_content",  
+        method: "POST",  
+        data: {},  
+        success: function(data){  
+            var d = typeof data === 'string' ? JSON.parse(data) : data;
+            if (d && d.error == 0) {
+                $('#mini_cart_data').html(d.cart_html || '');
+                $('.minicart-list').html(d.cart_html || '');
+                var formattedTotal = (d.sub_total !== undefined && d.sub_total !== null && d.sub_total !== '' && d.sub_total != 0) ? d.sub_total : '0.00';
+                $('#sidebar_cart_subtotal').text('₹ ' + formattedTotal);
+                $('.cart_sub_total').text(formattedTotal);
+                var cnt = parseInt(d.qty_count, 10) || 0;
+                $('.header_min_cart_count').text(cnt);
+                if (cnt > 0) {
+                    $('.vp-bottom-nav-badge').text(cnt).show();
+                } else {
+                    $('.vp-bottom-nav-badge').text(0).hide();
+                }
+            }
         }
     });  
 }
@@ -157,10 +198,10 @@ function get_cart_data()
 function remove_from_cart(cart_row_id)
 {
     $.ajax({  
-        url:APP_URL+"ajax/remove_from_cart",  
-        method:"POST",  
-        data:{cart_row_id:cart_row_id},  
-        success:function(data){  
+        url: APP_URL + "cart/remove_from_cart",  
+        method: "POST",  
+        data: { rid: cart_row_id },  
+        success: function(data){  
             get_cart_data();
         }
     });  
@@ -168,12 +209,12 @@ function remove_from_cart(cart_row_id)
 
 function update_cart(cart_row_id)
 {
-    var qty = $('#cart_qty_'+cart_row_id).val();
+    var qty = $('#cart_qty_' + cart_row_id).val();
     $.ajax({  
-        url:APP_URL+"ajax/update_cart",  
-        method:"POST",  
-        data:{cart_row_id:cart_row_id,qty:qty},  
-        success:function(data){  
+        url: APP_URL + "cart/update_to_cart",  
+        method: "POST",  
+        data: { rowid: cart_row_id, qty: qty },  
+        success: function(data){  
             get_cart_data();
             window.location.reload();
         }
@@ -466,17 +507,94 @@ $(document).ready(function(){
             + '<a href="<?php echo base_url(); ?>our-products" class="vp-bottom-nav-item' + shopActive + '">'
             +   '<i class="fa fa-th-large"></i><span>Shop</span>'
             + '</a>'
-            + '<a href="#miniCart" class="vp-bottom-nav-item toolbar-btn" id="header_min_cart_link_mob">'
+            + '<a href="#miniCart" class="vp-bottom-nav-item toolbar-btn" id="header_min_cart_link_mob" onclick="if(typeof jQuery!==\'undefined\'){jQuery(\'#header_min_cart\').trigger(\'click\');} return false;">'
             +   '<i class="fa fa-shopping-basket"></i>'
             +   badgeHtml
             +   '<span>Cart</span>'
             + '</a>'
-            + '<a href="<?php echo base_url(); ?>login" class="vp-bottom-nav-item' + accountActive + '">'
+            + '<a href="<?php echo is_login_user_front() ? base_url()."dashboard" : base_url()."login"; ?>" class="vp-bottom-nav-item' + accountActive + '">'
             +   '<i class="fa fa-user-o"></i><span>Account</span>'
             + '</a>'
             + '</nav>';
 
         document.body.insertAdjacentHTML('beforeend', navHtml);
     }
+})();
+</script>
+
+<!-- =====================================================
+     LIVE SEARCH SUGGESTIONS AUTOCOMPLETE
+     ===================================================== -->
+<script type="text/javascript">
+(function(){
+    function initSearchAutocomplete(inputId, boxId) {
+        var inp = document.getElementById(inputId);
+        var box = document.getElementById(boxId);
+        if (!inp || !box) return;
+
+        var timer = null;
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function(m){
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+            });
+        }
+
+        function fetchSuggestions(q) {
+            if (typeof jQuery === 'undefined') return;
+            jQuery.ajax({
+                url: APP_URL + 'ajax/search_suggestions',
+                method: 'GET',
+                dataType: 'json',
+                data: { q: q },
+                success: function(items) {
+                    if (!items || !items.length) {
+                        box.innerHTML = '<div class="vp-sugg-empty">No products found for "' + escapeHtml(q) + '"</div>';
+                        box.classList.add('show');
+                        return;
+                    }
+                    var html = '';
+                    items.forEach(function(item){
+                        html += '<a href="' + item.url + '" class="vp-sugg-item">'
+                            + '<img src="' + item.image + '" alt="' + escapeHtml(item.name) + '">'
+                            + '<div class="vp-sugg-info">'
+                            +   '<div class="vp-sugg-name">' + escapeHtml(item.name) + '</div>'
+                            +   '<div class="vp-sugg-cat">' + escapeHtml(item.category) + '</div>'
+                            + '</div>'
+                            + (item.price ? '<div class="vp-sugg-price">₹' + escapeHtml(item.price) + '</div>' : '')
+                            + '</a>';
+                    });
+                    box.innerHTML = html;
+                    box.classList.add('show');
+                }
+            });
+        }
+
+        inp.addEventListener('input', function(){
+            var q = inp.value.trim();
+            clearTimeout(timer);
+            if (q.length < 2) {
+                box.classList.remove('show');
+                box.innerHTML = '';
+                return;
+            }
+            timer = setTimeout(function(){ fetchSuggestions(q); }, 250);
+        });
+
+        inp.addEventListener('focus', function(){
+            if (inp.value.trim().length >= 2 && box.innerHTML !== '') {
+                box.classList.add('show');
+            }
+        });
+
+        document.addEventListener('click', function(e){
+            if (!inp.contains(e.target) && !box.contains(e.target)) {
+                box.classList.remove('show');
+            }
+        });
+    }
+
+    initSearchAutocomplete('txt_search', 'vp-search-suggestions');
+    initSearchAutocomplete('txt_search_mob', 'vp-search-suggestions-mob');
 })();
 </script>

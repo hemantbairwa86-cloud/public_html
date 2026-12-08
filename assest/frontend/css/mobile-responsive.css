@@ -55,7 +55,7 @@ img { max-width: 100%; height: auto; }
 }
 /* Logo in mobile header */
 .mobile-header .logo img {
-  max-height: 40px;
+  max-height: 46px;
   width: auto;
 }
 /* Mobile hamburger & icon buttons */
@@ -331,9 +331,9 @@ img { max-width: 100%; height: auto; }
     margin: 0 auto;
   }
   .category-circle-thumb {
-    width: 80px !important;
-    height: 80px !important;
-    padding: 12px !important;
+    width: 105px !important;
+    height: 105px !important;
+    padding: 8px !important;
     margin: 0 auto 10px auto !important;
   }
   .category-title-text { font-size: 13px !important; margin-top: 4px !important; }
@@ -347,7 +347,7 @@ img { max-width: 100%; height: auto; }
   .category-carousel-slider-active .slick-next { right: -4px !important; }
 }
 @media (max-width: 480px) {
-  .category-circle-thumb { width: 72px !important; height: 72px !important; padding: 10px !important; }
+  .category-circle-thumb { width: 96px !important; height: 96px !important; padding: 6px !important; }
   .category-item-card { width: 100% !important; padding: 14px 8px 12px !important; }
   .category-title-text { font-size: 12px !important; }
 }

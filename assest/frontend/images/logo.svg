@@ -1,135 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 88" width="460" height="88" role="img" aria-label="Venus Products - Ayurveda Since 1987">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 86" width="510" height="86" role="img" aria-label="Venus Products - Pure Ayurveda Since 1987">
   <defs>
-    <!-- Crimson Red Emblem Gradient -->
+    <!-- Original Vibrant Red Emblem Gradient -->
     <linearGradient id="vpRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ef4444"/>
-      <stop offset="50%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#991b1b"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
     </linearGradient>
 
-    <!-- Animated Shimmer Sweep for Emblem -->
+    <!-- Animated Glossy Sheen Sweep -->
     <linearGradient id="vpSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Animated Emerald & Gold Text Gradient for VENUS -->
+    <!-- Animated Emerald-Gold Gradient for VENUS -->
     <linearGradient id="vpVenusTextGrad" x1="-100%" y1="0%" x2="200%" y2="0%">
       <stop offset="0%" stop-color="#0f4a29"/>
       <stop offset="35%" stop-color="#15803d"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#d97706"/>
       <stop offset="65%" stop-color="#15803d"/>
       <stop offset="100%" stop-color="#0f4a29"/>
       <animate attributeName="x1" values="-100%;100%;-100%" dur="5s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="100%;300%;100%" dur="5s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <!-- Charcoal-Emerald Gradient for PRODUCTS -->
+    <!-- Crisp Dark Text Gradient for PRODUCTS -->
     <linearGradient id="vpProdTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
 
-    <!-- Gold Accent Gradient for Line & Leaf -->
+    <!-- Gold Accent Line -->
     <linearGradient id="vpGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0f4a29"/>
       <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.2"/>
     </linearGradient>
 
-    <!-- Leaf Gradient -->
-    <linearGradient id="vpLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#0f4a29"/>
-    </linearGradient>
-
-    <!-- Emblem Clip -->
     <clipPath id="vpEmblemClip">
-      <rect x="6" y="10" width="66" height="66" rx="12" ry="12"/>
+      <rect x="4" y="8" width="68" height="68" rx="3" ry="3"/>
     </clipPath>
-
-    <!-- Subtle Drop Shadow -->
-    <filter id="vpShadow" x="-10%" y="-10%" width="125%" height="125%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f4a29" flood-opacity="0.18"/>
-    </filter>
   </defs>
 
-  <!-- Left Iconic Red V-Grid Emblem -->
-  <g filter="url(#vpShadow)">
-    <rect x="6" y="10" width="66" height="66" rx="12" ry="12" fill="url(#vpRedGrad)"/>
-
-    <!-- Crisp White Grid Lines -->
-    <g clip-path="url(#vpEmblemClip)" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.2">
-      <line x1="19" y1="10" x2="19" y2="76"/>
-      <line x1="32" y1="10" x2="32" y2="76"/>
-      <line x1="46" y1="10" x2="46" y2="76"/>
-      <line x1="59" y1="10" x2="59" y2="76"/>
-      <line x1="6" y1="23" x2="72" y2="23"/>
-      <line x1="6" y1="36" x2="72" y2="36"/>
-      <line x1="6" y1="50" x2="72" y2="50"/>
-      <line x1="6" y1="63" x2="72" y2="63"/>
+  <!-- Left Iconic Original Red V-Grid Emblem -->
+  <g>
+    <rect x="4" y="8" width="68" height="68" rx="3" ry="3" fill="url(#vpRedGrad)"/>
+    <g clip-path="url(#vpEmblemClip)" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.3">
+      <line x1="17.6" y1="8" x2="17.6" y2="76"/>
+      <line x1="31.2" y1="8" x2="31.2" y2="76"/>
+      <line x1="44.8" y1="8" x2="44.8" y2="76"/>
+      <line x1="58.4" y1="8" x2="58.4" y2="76"/>
+      <line x1="4" y1="21.6" x2="72" y2="21.6"/>
+      <line x1="4" y1="35.2" x2="72" y2="35.2"/>
+      <line x1="4" y1="48.8" x2="72" y2="48.8"/>
+      <line x1="4" y1="62.4" x2="72" y2="62.4"/>
     </g>
 
     <!-- Bold Stylized White 'V' Monogram -->
-    <path d="M16 20 L31 20 L39 50 L47 20 L62 20 L44 67 L34 67 Z" fill="#ffffff"/>
-    <!-- Inner Gold-Red Accent Line inside V -->
-    <path d="M22 23 L29 23 L39 55 L49 23 L56 23 L42.5 63 L35.5 63 Z" fill="none" stroke="#fecaca" stroke-width="1.1" stroke-opacity="0.7"/>
+    <path d="M14 18 L30 18 L38 50 L46 18 L62 18 L43.5 67 L32.5 67 Z" fill="#ffffff"/>
 
-    <!-- Animated Glossy Light Sweep across Emblem -->
+    <!-- Animated Glossy Light Sweep -->
     <g clip-path="url(#vpEmblemClip)">
-      <rect x="-40" y="10" width="36" height="66" fill="url(#vpSheen)" transform="skewX(-20)">
+      <rect x="-40" y="8" width="36" height="68" fill="url(#vpSheen)" transform="skewX(-20)">
         <animate attributeName="x" values="-40;110;-40" keyTimes="0;0.35;1" dur="4.5s" repeatCount="indefinite"/>
       </rect>
     </g>
-
-    <!-- Animated Ayurvedic Leaf Accent at Top-Right of Emblem -->
-    <g transform="translate(67, 13)">
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-6;8;-6" dur="3.2s" repeatCount="indefinite"/>
-        <path d="M0,10 C0,2 7,-3 14,-2 C13,6 8,12 0,10 Z" fill="url(#vpLeafGrad)" stroke="#ffffff" stroke-width="1.2"/>
-        <path d="M1,9 C5,5 9,2 13,-1" stroke="#bbf7d0" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-      </g>
-    </g>
   </g>
 
-  <!-- Special Attractive Brand Typography -->
-  <g transform="translate(88, 0)">
-    <!-- VENUS (Animated Emerald-Gold Gradient Serif) -->
+  <!-- Big, Cleanly Spaced Brand Wordings -->
+  <g transform="translate(86, 0)">
     <text x="0" y="48"
           font-family="Georgia, 'Times New Roman', serif"
-          font-size="40"
+          font-size="44"
           font-weight="bold"
-          letter-spacing="2"
+          letter-spacing="1.5"
           fill="url(#vpVenusTextGrad)">VENUS</text>
 
-    <!-- PRODUCTS (Crisp Modern Sans-Serif) -->
-    <text x="163" y="48"
+    <text x="176" y="48"
           font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-          font-size="33"
+          font-size="40"
           font-weight="800"
           letter-spacing="1.5"
           fill="url(#vpProdTextGrad)">PRODUCTS</text>
 
-    <!-- Registered Trademark Badge ® -->
-    <text x="352" y="27"
+    <text x="406" y="25"
           font-family="'Segoe UI', Arial, sans-serif"
-          font-size="14"
+          font-size="16"
           font-weight="700"
           fill="#0f4a29">&#174;</text>
 
-    <!-- Animated Accent Divider Line -->
-    <rect x="0" y="56" width="350" height="2.4" rx="1.2" fill="url(#vpGoldGrad)">
-      <animate attributeName="width" values="280;355;280" dur="4s" repeatCount="indefinite"/>
+    <!-- Accent Divider Line -->
+    <rect x="0" y="57" width="400" height="2.6" rx="1.3" fill="url(#vpGoldGrad)">
+      <animate attributeName="width" values="330;405;330" dur="4s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Tagline -->
-    <text x="1" y="74"
+    <!-- Larger, Readable Tagline -->
+    <text x="1" y="77"
           font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-          font-size="10.5"
+          font-size="13.5"
           font-weight="700"
-          letter-spacing="2.3"
-          fill="#0f4a29">PURE AYURVEDA &#8226; TRUSTED SINCE 1987</text>
+          letter-spacing="2"
+          fill="#0f4a29">PURE AYURVEDA &#8226; SINCE 1987</text>
   </g>
 </svg>

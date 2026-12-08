@@ -31,16 +31,31 @@ class Cart extends MY_Controller {
 				$pricelist = $this->Crud_Model->getDatafromtablewhere('product_price',array('product_id'=>$pid),'ASC');
 			}
 			$product = $this->db->select('name,slug')->from('product')->where('id',$pid)->get()->row_array();
-			$data = array(
-	            'id'    => $pid,
-	            'qty'    => $qty,
-	            'price'    => $pricelist[0]['new_price'],
-	            'variation'    => $pricelist[0]['id'],
-	            'name'    => $product['name'],
-	            'image' => base_url()."uploads/product/thumbnails/".$images[0]['image_name']
-	        );
-        	$this->cart->insert($data);
-			$response['error']=0;
+			$variation_id = $pricelist[0]['id'];
+
+			$already_in_cart = false;
+			foreach ($this->cart->contents() as $item) {
+				if ($item['id'] == $pid && isset($item['variation']) && $item['variation'] == $variation_id) {
+					$already_in_cart = true;
+					break;
+				}
+			}
+
+			if ($already_in_cart) {
+				$response['error'] = 2;
+				$response['msg'] = 'Product is already in your cart.';
+			} else {
+				$data = array(
+		            'id'    => $pid,
+		            'qty'    => $qty,
+		            'price'    => $pricelist[0]['new_price'],
+		            'variation'    => $variation_id,
+		            'name'    => $product['name'],
+		            'image' => base_url()."uploads/product/thumbnails/".$images[0]['image_name']
+		        );
+	        	$this->cart->insert($data);
+				$response['error']=0;
+			}
 		}else{
 			$response['error']=1;
 		}

@@ -4,8 +4,8 @@
     <!-- Header: Title on Left, View All Link on Right -->
     <div class="category-header-wrap" data-reveal="fade-up" data-reveal-delay="100">
       <div>
-        <h2 class="category-section-title">Shop by Category</h2>
-        <p class="text-muted mb-0 small">Explore our pure herbal & ayurvedic product ranges</p>
+        <h2 class="category-section-title">Explore Our Product Range</h2>
+        <p class="text-muted mb-0 small">Discover our range of quality Ayurvedic and herbal products</p>
       </div>
       <a href="<?php echo base_url('our-products'); ?>" class="category-view-all-link">
         <span>View All Categories</span> <i class="fa fa-arrow-right"></i>
@@ -46,7 +46,7 @@
         $catSlider.slick({
           dots: false,
           infinite: true,
-          slidesToShow: 6,
+          slidesToShow: 5,
           slidesToScroll: 1,
           autoplay: true,
           autoplaySpeed: 3500,
@@ -54,9 +54,9 @@
           prevArrow: '<button type="button" class="slick-prev"><i class="fa fa-angle-left"></i></button>',
           nextArrow: '<button type="button" class="slick-next"><i class="fa fa-angle-right"></i></button>',
           responsive: [
-            { breakpoint: 1200, settings: { slidesToShow: 5 } },
-            { breakpoint: 992, settings: { slidesToShow: 4 } },
-            { breakpoint: 768, settings: { slidesToShow: 3 } },
+            { breakpoint: 1200, settings: { slidesToShow: 4 } },
+            { breakpoint: 992, settings: { slidesToShow: 3 } },
+            { breakpoint: 768, settings: { slidesToShow: 2 } },
             { breakpoint: 576, settings: { slidesToShow: 2 } }
           ]
         });

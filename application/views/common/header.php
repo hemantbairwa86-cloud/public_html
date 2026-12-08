@@ -38,8 +38,148 @@
   filter: drop-shadow(0 4px 12px rgba(15, 74, 41, 0.16));
 }
 .vp-logo img {
-  max-height: 54px;
+  max-height: 66px;
   width: auto;
+}
+/* Brand Lockup using favicon.png + Animated Text */
+.vp-brand-lockup,
+.vp-logo a.vp-brand-lockup {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px;
+  text-decoration: none !important;
+}
+.vp-brand-lockup-icon {
+  height: 46px;
+  width: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+.vp-brand-lockup-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.vp-brand-lockup-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #0f4a29;
+  white-space: nowrap;
+}
+.vp-brand-lockup-title span {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #111827;
+  font-weight: 800;
+}
+.vp-brand-lockup-title sup {
+  font-size: 11px;
+  color: #0f4a29;
+  margin-left: 2px;
+}
+.vp-brand-lockup-sub {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #0f4a29;
+  margin-top: 3px;
+  border-top: 1.5px solid #f59e0b;
+  padding-top: 2px;
+}
+.mobile-header .vp-brand-lockup {
+  max-width: 100%;
+  gap: 6px;
+}
+.mobile-header .vp-brand-lockup-text {
+  min-width: 0;
+}
+.mobile-header .vp-brand-lockup-icon {
+  height: 26px;
+  width: 26px;
+}
+.mobile-header .vp-brand-lockup-title {
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+}
+.mobile-header .vp-brand-lockup-sub {
+  font-size: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* Search Suggestions Dropdown */
+.vp-search-suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(15, 74, 41, 0.14);
+  z-index: 9999;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.vp-search-suggestions.show {
+  display: block;
+}
+.vp-sugg-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  text-decoration: none !important;
+  color: #1e293b !important;
+  transition: background-color 0.2s ease;
+}
+.vp-sugg-item:last-child {
+  border-bottom: none;
+}
+.vp-sugg-item:hover {
+  background-color: #f0f9f4;
+}
+.vp-sugg-item img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.vp-sugg-info {
+  flex: 1;
+  min-width: 0;
+}
+.vp-sugg-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vp-sugg-cat {
+  font-size: 11.5px;
+  color: #64748b;
+}
+.vp-sugg-price {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f4a29;
+  flex-shrink: 0;
+}
+.vp-sugg-empty {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
 }
 
 /* Rounded Search Bar */
@@ -150,7 +290,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 32px;
+  gap: 22px;
+  flex-wrap: nowrap;
 }
 .vp-nav-item {
   position: relative;
@@ -159,8 +300,9 @@
   display: block;
   padding: 14px 0;
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
+  white-space: nowrap;
   color: #2c3e50 !important;
   text-decoration: none !important;
   position: relative;
@@ -230,7 +372,13 @@
 <!-- Global Page Loader Overlay -->
 <div id="vp-page-loader">
   <div class="vp-loader-content">
-    <img src="<?php echo base_url(); ?>assest/frontend/images/logo.svg" alt="Venus Products" class="vp-loader-logo">
+    <div class="vp-brand-lockup mb-3">
+      <img src="<?php echo base_url(); ?>assest/frontend/images/favicon.png" alt="Venus Products" class="vp-brand-lockup-icon">
+      <div class="vp-brand-lockup-text text-start">
+        <div class="vp-brand-lockup-title">VENUS <span>PRODUCTS</span><sup>&reg;</sup></div>
+        <div class="vp-brand-lockup-sub">PURE AYURVEDA &bull; SINCE 1987</div>
+      </div>
+    </div>
     <div class="vp-loader-spinner-ring"></div>
     <div class="vp-loader-text">Pure Ayurveda &bull; Wellness 1987</div>
   </div>
@@ -245,10 +393,10 @@
     <div class="container">
       <div class="d-flex justify-content-between align-items-center">
         <div class="top-announcement-left fw-500">
-          <i class="fa fa-leaf text-warning mr-1"></i> Trusted Ayurvedic Products Since 1987
+          <i class="fa fa-leaf text-warning mr-1"></i> Trusted Ayurvedic Manufacturing Since 1987
         </div>
         <div class="top-announcement-right">
-          <span><i class="fa fa-globe mr-1"></i> Shipping Available Globally</span>
+          <span><i class="fa fa-truck mr-1"></i> Shipping Available Across India</span>
           <span class="sep">|</span>
           <a href="tel:<?php echo FIRM_MOBILE ; ?>"><i class="fa fa-phone mr-1"></i> <?php echo FIRM_MOBILE ; ?></a>
           <span class="sep">|</span>
@@ -265,8 +413,12 @@
         <!-- Logo -->
         <div class="col-lg-3">
           <div class="vp-logo">
-            <a href="<?php echo base_url(); ?>">
-              <img src="<?php echo base_url(); ?>assest/frontend/images/logo.svg" alt="Venus Products - Ayurveda for a Healthier Tomorrow">
+            <a href="<?php echo base_url(); ?>" class="vp-brand-lockup">
+              <img src="<?php echo base_url(); ?>assest/frontend/images/favicon.png" alt="Venus Products" class="vp-brand-lockup-icon">
+              <div class="vp-brand-lockup-text">
+                <div class="vp-brand-lockup-title">VENUS <span>PRODUCTS</span><sup>&reg;</sup></div>
+                <div class="vp-brand-lockup-sub">PURE AYURVEDA &bull; SINCE 1987</div>
+              </div>
             </a>
           </div>
         </div>
@@ -274,10 +426,11 @@
         <!-- Center Rounded Search Bar -->
         <div class="col-lg-6">
           <div class="vp-search-box-wrap">
-            <input type="text" id="txt_search" class="vp-search-input" placeholder="Search for products (e.g. hair oil, churna, syrup...)" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
+            <input type="text" id="txt_search" class="vp-search-input" placeholder="Search for products (e.g. hair oil, churna, syrup...)" autocomplete="off" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
             <button class="vp-search-btn" type="button" onclick="set_search_value();" title="Search">
               <i class="fa fa-search"></i>
             </button>
+            <div id="vp-search-suggestions" class="vp-search-suggestions"></div>
           </div>
         </div>
 
@@ -329,52 +482,52 @@
     <div class="container">
       <div class="d-flex align-items-center justify-content-start">
         <ul class="vp-nav-list">
-          <!-- Home -->
+          <!-- 1. Home -->
           <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='home') { echo 'active'; } ?>">
             <a href="<?php echo base_url(); ?>" class="vp-nav-link <?php if(isset($act_page) && $act_page=='home') { echo 'activemenu'; } ?>">Home</a>
           </li>
 
-          <!-- Shop / Our Products -->
-          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='our-products') { echo 'active'; } ?>">
-            <a href="<?php echo base_url()."our-products"; ?>" class="vp-nav-link <?php if(isset($act_page) && $act_page=='our-products') { echo 'activemenu'; } ?>">Shop</a>
-          </li>
-
-          <!-- Categories Dropdown -->
-          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='products') { echo 'active'; } ?>">
-            <a href="javascript:void(0);" class="vp-nav-link <?php if(isset($act_page) && $act_page=='products') { echo 'activemenu'; } ?>">Categories <i class="fa fa-angle-down ml-1"></i></a>
-            <ul class="vp-dropdown">
-              <?php if(!empty($CollectionDetails)){ foreach ($CollectionDetails as $ckey => $cvalue) { ?>
-                <li><a href="<?php echo base_url(); ?>products/<?php echo $cvalue['slug'];?>"><?php echo ucwords($cvalue['name']);?></a></li>
-              <?php } } ?>
-              <li><a href="<?php echo base_url()."our-products"; ?>" class="fw-bold text-success">+ View All Categories</a></li>
-            </ul>
-          </li>
-
-          <!-- Best Sellers -->
-          <li class="vp-nav-item">
-            <a href="<?php echo base_url(); ?>our-products" class="vp-nav-link">Best Sellers</a>
-          </li>
-
-          <!-- Combo Offers -->
-          <li class="vp-nav-item">
-            <a href="<?php echo base_url(); ?>our-products" class="vp-nav-link">Combo Offers</a>
-          </li>
-
-          <!-- About Us Dropdown -->
+          <!-- 2. About Us -->
           <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='about') { echo 'active'; } ?>">
-            <a href="javascript:void(0);" class="vp-nav-link <?php if(isset($act_page) && $act_page=='about') { echo 'activemenu'; } ?>">About Us <i class="fa fa-angle-down ml-1"></i></a>
+            <a href="<?php echo base_url(); ?>about/company" class="vp-nav-link <?php if(isset($act_page) && $act_page=='about') { echo 'activemenu'; } ?>">About Us <i class="fa fa-angle-down ml-1"></i></a>
             <ul class="vp-dropdown">
               <li><a href="<?php echo base_url(); ?>about/company">About Company</a></li>
               <li><a href="<?php echo base_url(); ?>product-manufacturing">Product Manufacturing</a></li>
             </ul>
           </li>
 
-          <!-- Third Party Manufacturing -->
-          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='third_party') { echo 'active'; } ?>">
-            <a href="<?php echo base_url(); ?>third-party-manufacturing" class="vp-nav-link <?php if(isset($act_page) && $act_page=='third_party') { echo 'activemenu'; } ?>">Third-Party Manufacturing</a>
+          <!-- 3. Shop -->
+          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='our-products') { echo 'active'; } ?>">
+            <a href="<?php echo base_url()."our-products"; ?>" class="vp-nav-link <?php if(isset($act_page) && $act_page=='our-products') { echo 'activemenu'; } ?>">Shop</a>
           </li>
 
-          <!-- Contact Us -->
+          <!-- 4. Our Products (Categories Dropdown) -->
+          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='products') { echo 'active'; } ?>">
+            <a href="<?php echo base_url()."our-products"; ?>" class="vp-nav-link <?php if(isset($act_page) && $act_page=='products') { echo 'activemenu'; } ?>">Our Products <i class="fa fa-angle-down ml-1"></i></a>
+            <ul class="vp-dropdown">
+              <?php if(!empty($CollectionDetails)){ foreach ($CollectionDetails as $ckey => $cvalue) { ?>
+                <li><a href="<?php echo base_url(); ?>products/<?php echo $cvalue['slug'];?>"><?php echo ucwords($cvalue['name']);?></a></li>
+              <?php } } ?>
+              <li><a href="<?php echo base_url()."our-products"; ?>" class="fw-bold text-success">+ View All Products</a></li>
+            </ul>
+          </li>
+
+          <!-- 5. Best Sellers -->
+          <li class="vp-nav-item">
+            <a href="<?php echo base_url(); ?>our-products" class="vp-nav-link">Best Sellers</a>
+          </li>
+
+          <!-- 6. Combo Offers -->
+          <li class="vp-nav-item">
+            <a href="<?php echo base_url(); ?>#combo-offers" class="vp-nav-link">Combo Offers</a>
+          </li>
+
+          <!-- 7. Third Party Manufacturing -->
+          <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='third_party') { echo 'active'; } ?>">
+            <a href="<?php echo base_url(); ?>third-party-manufacturing" class="vp-nav-link <?php if(isset($act_page) && $act_page=='third_party') { echo 'activemenu'; } ?>">Third Party Manufacturing</a>
+          </li>
+
+          <!-- 8. Contact Us -->
           <li class="vp-nav-item <?php if(isset($act_page) && $act_page=='contact') { echo 'active'; } ?>">
             <a href="<?php echo base_url(); ?>contact" class="vp-nav-link <?php if(isset($act_page) && $act_page=='contact') { echo 'activemenu'; } ?>">Contact Us</a>
           </li>
@@ -410,10 +563,12 @@
                     <nav class="offcanvas-navigation">
                       <ul>
                         <li><a href="<?php echo base_url(); ?>">Home</a></li>
+                        <li><a href="<?php echo base_url(); ?>about/company">About Us</a></li>
                         <li><a href="<?php echo base_url(); ?>our-products">Shop</a></li>
-                        <li><a href="<?php echo base_url(); ?>about/company">About Company</a></li>
-	                    <li><a href="<?php echo base_url(); ?>product-manufacturing">Product Manufacturing </a></li>
-                        <li><a href="<?php echo base_url(); ?>third-party-manufacturing">Third-Party Manufacturing</a></li>
+                        <li><a href="<?php echo base_url(); ?>our-products">Our Products</a></li>
+                        <li><a href="<?php echo base_url(); ?>our-products">Best Sellers</a></li>
+                        <li><a href="<?php echo base_url(); ?>#combo-offers">Combo Offers</a></li>
+                        <li><a href="<?php echo base_url(); ?>third-party-manufacturing">Third Party Manufacturing</a></li>
                         <li><a href="<?php echo base_url(); ?>contact">Contact Us</a></li>
                       </ul>
                     </nav>
@@ -436,11 +591,12 @@
           </div>
           <div class="popup-search-wrapper"> <a href="<?php echo base_url(); ?>products/listing" class="search-close-button"><i class="icon-rt-close-outline"></i></a>
             <div class="search-box">
-              <div class="search-form searchbox" autocomplete="off">
+              <div class="search-form searchbox" autocomplete="off" style="position:relative;">
                 <div class="input-wrapper">
-                  <input type="text" class="search-field" id="txt_search_mob" placeholder="Search for products..." value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
+                  <input type="text" class="search-field" id="txt_search_mob" placeholder="Search for products..." autocomplete="off" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
                   <button class="search-submit" type="button" onclick="set_search_value_mobile();"> <i class="icon-rt-loupe"></i> </button>
                 </div>
+                <div id="vp-search-suggestions-mob" class="vp-search-suggestions"></div>
               </div>
               
               <div class="search_content">
@@ -458,7 +614,15 @@
         </div>
       </div>
       <div class="col-6 mobile-header-mobile">
-        <div class="logo text-center"><a href="<?php echo base_url(); ?>"><img src="<?php echo base_url(); ?>assest/frontend/images/logo.svg" alt="Venus Products"></a> </div>
+        <div class="logo text-center">
+          <a href="<?php echo base_url(); ?>" class="vp-brand-lockup">
+            <img src="<?php echo base_url(); ?>assest/frontend/images/favicon.png" alt="Venus Products" class="vp-brand-lockup-icon">
+            <div class="vp-brand-lockup-text text-start">
+              <div class="vp-brand-lockup-title">VENUS <span>PRODUCTS</span><sup>&reg;</sup></div>
+              <div class="vp-brand-lockup-sub">PURE AYURVEDA &bull; SINCE 1987</div>
+            </div>
+          </a>
+        </div>
       </div>
       <div class="col-3 mobile-header-right">
         <div class="header-middle-right-area">

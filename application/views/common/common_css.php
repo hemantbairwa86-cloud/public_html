@@ -425,15 +425,15 @@ a:hover, a:focus {
 
 /* Category Circle Thumb Container (NO Cut-Off!) */
 .category-circle-thumb {
-  width: 110px;
-  height: 110px;
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   background: linear-gradient(135deg, #fdfbf7 0%, #f4eee0 100%);
   border: 2px solid rgba(15, 74, 41, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 8px;
   margin: 0 auto 14px auto;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -443,8 +443,8 @@ a:hover, a:focus {
 
 /* Category Image (object-fit: contain so PNGs are NEVER cropped!) */
 .category-circle-thumb img {
-  max-width: 85%;
-  max-height: 85%;
+  max-width: 92%;
+  max-height: 92%;
   width: auto;
   height: auto;
   object-fit: contain !important;

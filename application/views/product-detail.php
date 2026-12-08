@@ -550,6 +550,36 @@
               </button>
             </form>
 
+            <?php if(!empty($combo_offers)){ ?>
+            <!-- Combo Offer Products -->
+            <div class="mb-4 p-3 rounded-3" style="background:linear-gradient(135deg,#f6faf7 0%,#fdfbf7 100%);border:1.5px solid rgba(15,74,41,0.2);">
+              <?php foreach($combo_offers as $cb){ ?>
+              <div class="mb-2">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                  <span class="fw-bold" style="color:#0f4a29;font-size:14px;">
+                    <i class="fa fa-gift me-1"></i> <?php echo htmlspecialchars($cb['title']); ?>
+                  </span>
+                  <span class="badge" style="background:#0f4a29;color:#fff;font-size:11.5px;">
+                    Combo: ₹<?php echo number_format($cb['combo_price'], 0); ?>
+                    <?php if($cb['save_amount'] > 0){ ?> (Save ₹<?php echo number_format($cb['save_amount'], 0); ?>)<?php } ?>
+                  </span>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <a href="<?php echo $cb['product1']['url']; ?>" class="d-flex align-items-center gap-2 p-2 bg-white rounded border text-decoration-none flex-fill" style="min-width:140px;">
+                    <img src="<?php echo $cb['product1']['image']; ?>" alt="<?php echo htmlspecialchars($cb['product1']['name']); ?>" style="width:42px;height:42px;object-fit:contain;border-radius:6px;">
+                    <span class="small fw-semibold text-dark"><?php echo htmlspecialchars($cb['product1']['name']); ?></span>
+                  </a>
+                  <span class="fw-bold" style="color:#0f4a29;font-size:16px;">+</span>
+                  <a href="<?php echo $cb['product2']['url']; ?>" class="d-flex align-items-center gap-2 p-2 bg-white rounded border text-decoration-none flex-fill" style="min-width:140px;">
+                    <img src="<?php echo $cb['product2']['image']; ?>" alt="<?php echo htmlspecialchars($cb['product2']['name']); ?>" style="width:42px;height:42px;object-fit:contain;border-radius:6px;">
+                    <span class="small fw-semibold text-dark"><?php echo htmlspecialchars($cb['product2']['name']); ?></span>
+                  </a>
+                </div>
+              </div>
+              <?php } ?>
+            </div>
+            <?php } ?>
+
             <!-- Trust Pillars -->
             <div class="vp-pd-trust-grid">
               <div class="vp-pd-trust-item">
@@ -561,8 +591,8 @@
                 <span>GMP Certified</span>
               </div>
               <div class="vp-pd-trust-item">
-                <i class="fa fa-globe"></i>
-                <span>Global Shipping</span>
+                <i class="fa fa-truck"></i>
+                <span>Shipping Across India</span>
               </div>
             </div>
 
@@ -933,6 +963,35 @@
             }
           }
       });  
+  }
+
+  /*-- Product Detail Main Image & Thumbnail Sliders --*/
+  if (typeof jQuery !== 'undefined' && jQuery.fn.slick) {
+      var $lgSlider = $('.slider-lg-image-1');
+      var $thSlider = $('.slider-thumbs-1');
+      if ($lgSlider.length && !$lgSlider.hasClass('slick-initialized')) {
+          $lgSlider.slick({
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              arrows: true,
+              fade: false,
+              swipe: true,
+              touchMove: true,
+              prevArrow: '<button type="button" class="slick-prev" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;background:#ffffff;border:1px solid #cbd5e1;color:#0f4a29;box-shadow:0 4px 10px rgba(0,0,0,0.1);"><i class="fa fa-angle-left"></i></button>',
+              nextArrow: '<button type="button" class="slick-next" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;background:#ffffff;border:1px solid #cbd5e1;color:#0f4a29;box-shadow:0 4px 10px rgba(0,0,0,0.1);"><i class="fa fa-angle-right"></i></button>',
+              asNavFor: '.slider-thumbs-1'
+          });
+      }
+      if ($thSlider.length && !$thSlider.hasClass('slick-initialized')) {
+          $thSlider.slick({
+              slidesToShow: 4,
+              slidesToScroll: 1,
+              asNavFor: '.slider-lg-image-1',
+              dots: false,
+              arrows: false,
+              focusOnSelect: true
+          });
+      }
   }
 
   /*-- Related Products Slider --*/

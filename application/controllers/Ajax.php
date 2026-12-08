@@ -257,5 +257,41 @@ class Ajax extends MY_Controller {
 		$returnarray['total_pro'] = $tcount['total'];
 		echo json_encode($returnarray);exit;        
 	}
+
+	public function search_suggestions()
+	{
+		$q = trim((string)$this->input->post_get('q'));
+		$results = array();
+		if (strlen($q) >= 2) {
+			$this->db->select('p.id, p.name, p.slug, c.name as cate_name, c.slug as cate_slug');
+			$this->db->from('product p');
+			$this->db->join('category c', 'c.id = p.collectiontype', 'LEFT');
+			$this->db->where('p.isdelete', '0');
+			$this->db->where('p.status', '1');
+			$this->db->group_start();
+			$this->db->like('p.name', $q);
+			$this->db->or_like('c.name', $q);
+			$this->db->group_end();
+			$this->db->limit(8);
+			$rows = $this->db->get()->result_array();
+
+			foreach ($rows as $row) {
+				$img_rec = $this->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $row['id']), 'ASC');
+				$price_rec = $this->Crud_Model->getDatafromtablewhere('product_price', array('product_id' => $row['id']), 'ASC');
+				$img_name = !empty($img_rec[0]['image_name']) ? $img_rec[0]['image_name'] : 'noimagethumb.jpg';
+				$results[] = array(
+					'id'       => $row['id'],
+					'name'     => $row['name'],
+					'category' => !empty($row['cate_name']) ? $row['cate_name'] : 'Ayurveda',
+					'price'    => !empty($price_rec[0]['new_price']) ? $price_rec[0]['new_price'] : '',
+					'image'    => base_url() . 'uploads/product/thumbnails/' . $img_name,
+					'url'      => base_url() . 'product/' . (!empty($row['cate_slug']) ? $row['cate_slug'] : 'all') . '/' . $row['slug']
+				);
+			}
+		}
+		header('Content-Type: application/json');
+		echo json_encode($results);
+		exit;
+	}
 	 
 }

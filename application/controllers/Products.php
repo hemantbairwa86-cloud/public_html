@@ -135,6 +135,63 @@ class Products extends MY_Controller {
 		$this->data['review']=$this->db->select('*')->from('product_reviews')->where('product_id',$pro['id'])->where('status',1)->order_by('updated_at','desc')->limit(4)->get()->result_array();
 		$this->data['total_review']=$this->db->select('id')->from('product_reviews')->where('product_id',$pro['id'])->where('status',1)->order_by('updated_at','desc')->get()->result_array();
 
+		EnsureComboOffersTable();
+		$combo_rows = $this->db->from('combo_offers')
+			->where('status', 1)
+			->group_start()
+				->where('product1_id', $pro['id'])
+				->or_where('product2_id', $pro['id'])
+			->group_end()
+			->order_by('sort_order', 'ASC')
+			->order_by('id', 'DESC')
+			->get()
+			->result_array();
+
+		$product_combos = array();
+		foreach ($combo_rows as $cr) {
+			$p1 = $this->db->select('p.id, p.name, p.slug, c.slug as cate_slug')
+				->from('product p')
+				->join('category c', 'c.id=p.collectiontype', 'LEFT')
+				->where('p.id', $cr['product1_id'])
+				->where('p.isdelete', '0')
+				->get()->row_array();
+			$p2 = $this->db->select('p.id, p.name, p.slug, c.slug as cate_slug')
+				->from('product p')
+				->join('category c', 'c.id=p.collectiontype', 'LEFT')
+				->where('p.id', $cr['product2_id'])
+				->where('p.isdelete', '0')
+				->get()->row_array();
+
+			if (empty($p1) || empty($p2)) {
+				continue;
+			}
+
+			$img1_rec = $this->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p1['id']), 'ASC');
+			$img2_rec = $this->Crud_Model->getDatafromtablewhere('product_image', array('product_id' => $p2['id']), 'ASC');
+			$p1['image'] = !empty($img1_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img1_rec[0]['image_name'] : base_url().'uploads/product/thumbnails/noimagethumb.jpg';
+			$p2['image'] = !empty($img2_rec[0]['image_name']) ? base_url().'uploads/product/thumbnails/'.$img2_rec[0]['image_name'] : base_url().'uploads/product/thumbnails/noimagethumb.jpg';
+			$p1['url'] = base_url().'product/'.$p1['cate_slug'].'/'.$p1['slug'];
+			$p2['url'] = base_url().'product/'.$p2['cate_slug'].'/'.$p2['slug'];
+
+			$combo_new = (float)$cr['combo_price'];
+			$combo_old = (float)$cr['old_price'];
+			if ($combo_old <= $combo_new) {
+				$combo_old = round($combo_new * 1.25);
+			}
+
+			$product_combos[] = array(
+				'id'          => $cr['id'],
+				'title'       => $cr['title'],
+				'subtitle'    => $cr['subtitle'],
+				'combo_price' => $combo_new,
+				'old_price'   => $combo_old,
+				'save_amount' => max(0, $combo_old - $combo_new),
+				'product1'    => $p1,
+				'product2'    => $p2
+			);
+		}
+		$this->data['combo_offers'] = $product_combos;
+
 
 		$this->data['page_title'] = "Products";
 		$this->data['title'] = "Product Detail";

@@ -2,13 +2,13 @@
   $combos = SpecialComboOffers();
 ?>
 <!-- Special Combo Offers Section Start (Matching Reference Design) -->
-<section class="vp-combo-section" data-reveal="fade-up">
+<section id="combo-offers" class="vp-combo-section" data-reveal="fade-up">
   <div class="container">
     <!-- Header -->
     <div class="vp-combo-header-wrap" data-reveal="fade-up" data-reveal-delay="100">
       <div class="vp-combo-title-box">
-        <h2>Special Combo Offers</h2>
-        <p>Better together. Save more on your favourite products.</p>
+        <h2>Exclusive Combo Deals</h2>
+        <p>Get More Value with Our Specially Curated Product Combos. Shop More, Save More!</p>
       </div>
       <a href="<?php echo base_url('our-products'); ?>" class="vp-combo-view-all">
         <span>View All Combos</span> <i class="fa fa-arrow-right"></i>
@@ -58,12 +58,12 @@
       <?php } ?>
     </div>
 
-    <!-- 5 Pillar Trust Badges Bar (Matching Screenshot) -->
+    <!-- 5 Pillar Trust Badges Bar -->
     <div class="vp-trust-features-bar" data-reveal="fade-up" data-reveal-delay="400">
       <div class="vp-trust-feature-item">
         <div class="vp-trust-icon-circle"><i class="fa fa-building-o"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Manufacturer Direct</span>
+          <span class="title">Direct from Manufacturer</span>
           <span class="desc">Authentic Venus Products</span>
         </div>
       </div>
@@ -71,7 +71,7 @@
       <div class="vp-trust-feature-item">
         <div class="vp-trust-icon-circle"><i class="fa fa-shield"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Quality Assured</span>
+          <span class="title">Quality You Can Trust</span>
           <span class="desc">Carefully manufactured</span>
         </div>
       </div>
@@ -79,23 +79,23 @@
       <div class="vp-trust-feature-item">
         <div class="vp-trust-icon-circle"><i class="fa fa-credit-card"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Secure Payment</span>
+          <span class="title">Secure &amp; Safe Payments</span>
           <span class="desc">100% secure transactions</span>
         </div>
       </div>
 
       <div class="vp-trust-feature-item">
-        <div class="vp-trust-icon-circle"><i class="fa fa-globe"></i></div>
+        <div class="vp-trust-icon-circle"><i class="fa fa-truck"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Global Shipping</span>
-          <span class="desc">Available Everywhere Worldwide</span>
+          <span class="title">Shipping Across India</span>
+          <span class="desc">Fast &amp; Reliable Delivery</span>
         </div>
       </div>
 
       <div class="vp-trust-feature-item">
         <div class="vp-trust-icon-circle"><i class="fa fa-headphones"></i></div>
         <div class="vp-trust-text-box">
-          <span class="title">Dedicated Support</span>
+          <span class="title">Customer Support</span>
           <span class="desc">We're here to help</span>
         </div>
       </div>
