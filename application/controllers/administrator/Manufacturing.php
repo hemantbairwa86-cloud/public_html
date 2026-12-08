@@ -35,6 +35,10 @@ class Manufacturing extends MY_Controller {
                     'pillar1_desc'  => $this->input->post('pillar1_desc'),
                     'pillar2_title' => $this->input->post('pillar2_title'),
                     'pillar2_desc'  => $this->input->post('pillar2_desc'),
+                    'pillar3_title' => $this->input->post('pillar3_title'),
+                    'pillar3_desc'  => $this->input->post('pillar3_desc'),
+                    'pillar4_title' => $this->input->post('pillar4_title'),
+                    'pillar4_desc'  => $this->input->post('pillar4_desc'),
                     'status'        => ($this->input->post('status') == '1' || $this->input->post('status') == 'on') ? 1 : 0,
                     'updated_at'    => date('Y-m-d H:i:s')
                 );

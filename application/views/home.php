@@ -406,32 +406,32 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="100">
                 <div class="feature-icon-box"><i class="fa fa-check-circle"></i></div>
                 <div>
-                  <h5>Quality &amp; Compliance</h5>
-                  <p>Manufacturing processes following applicable GMP and AYUSH regulatory requirements.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar1_title']) ? $mfg['pillar1_title'] : 'Quality & Compliance'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar1_desc']) ? $mfg['pillar1_desc'] : 'Manufacturing processes following applicable GMP and AYUSH regulatory requirements.'); ?></p>
                 </div>
               </div>
               
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="200">
                 <div class="feature-icon-box"><i class="fa fa-flask"></i></div>
                 <div>
-                  <h5>Product Development</h5>
-                  <p>Support in formulation development and product customization.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar2_title']) ? $mfg['pillar2_title'] : 'Product Development'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar2_desc']) ? $mfg['pillar2_desc'] : 'Support in formulation development and product customization.'); ?></p>
                 </div>
               </div>
 
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="300">
                 <div class="feature-icon-box"><i class="fa fa-heart"></i></div>
                 <div>
-                  <h5>Herbal Ingredients</h5>
-                  <p>Carefully selected ingredients for Ayurvedic and herbal formulations.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar3_title']) ? $mfg['pillar3_title'] : 'Herbal Ingredients'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar3_desc']) ? $mfg['pillar3_desc'] : 'Carefully selected ingredients for Ayurvedic and herbal formulations.'); ?></p>
                 </div>
               </div>
 
               <div class="manufacturing-feature-item" data-reveal="scale-up" data-reveal-delay="400">
                 <div class="feature-icon-box"><i class="fa fa-cogs"></i></div>
                 <div>
-                  <h5>Complete Manufacturing Solutions</h5>
-                  <p>From formulation and manufacturing to packaging and private labelling.</p>
+                  <h5><?php echo htmlspecialchars(!empty($mfg['pillar4_title']) ? $mfg['pillar4_title'] : 'Complete Manufacturing Solutions'); ?></h5>
+                  <p><?php echo htmlspecialchars(!empty($mfg['pillar4_desc']) ? $mfg['pillar4_desc'] : 'From formulation and manufacturing to packaging and private labelling.'); ?></p>
                 </div>
               </div>
             </div>
