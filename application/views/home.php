@@ -376,10 +376,6 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
         <!-- Right Side Rich Content (Dynamic from Admin -> Manufacturing Section) -->
         <div class="col-lg-7 col-md-12" data-reveal="fade-left" data-reveal-delay="200">
           <div class="manufacturing-content-box">
-            <div class="manufacturing-eyebrow-tag">
-              <i class="fa fa-leaf"></i> <?php echo htmlspecialchars(!empty($mfg['badge_title']) ? $mfg['badge_title'] : '100% Herbal Products & Private Label Manufacturer'); ?>
-            </div>
-
             <h2 class="manufacturing-main-title">
               <?php echo htmlspecialchars(!empty($mfg['main_heading']) ? $mfg['main_heading'] : 'Third Party & Custom Product Manufacturing'); ?>
             </h2>
