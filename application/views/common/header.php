@@ -90,6 +90,22 @@
   border-top: 1.5px solid #f59e0b;
   padding-top: 2px;
 }
+.vp-header-middle .vp-brand-lockup-title {
+  font-size: 21px;
+}
+@media (max-width: 1199px) {
+  .vp-header-middle .vp-brand-lockup-icon {
+    height: 38px;
+    width: 38px;
+  }
+  .vp-header-middle .vp-brand-lockup-title {
+    font-size: 18px;
+  }
+  .vp-header-middle .vp-brand-lockup-sub {
+    font-size: 8.5px;
+    letter-spacing: 1.3px;
+  }
+}
 .mobile-header .vp-brand-lockup {
   max-width: 100%;
   gap: 6px;
@@ -411,7 +427,7 @@
     <div class="container">
       <div class="row align-items-center">
         <!-- Logo -->
-        <div class="col-lg-3">
+        <div class="col-lg-4 col-xl-4">
           <div class="vp-logo">
             <a href="<?php echo base_url(); ?>" class="vp-brand-lockup">
               <img src="<?php echo base_url(); ?>assest/frontend/images/favicon.png" alt="Venus Products" class="vp-brand-lockup-icon">
@@ -424,7 +440,7 @@
         </div>
 
         <!-- Center Rounded Search Bar -->
-        <div class="col-lg-6">
+        <div class="col-lg-5 col-xl-5">
           <div class="vp-search-box-wrap">
             <input type="text" id="txt_search" class="vp-search-input" placeholder="Search for products (e.g. hair oil, churna, syrup...)" autocomplete="off" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
             <button class="vp-search-btn" type="button" onclick="set_search_value();" title="Search">
