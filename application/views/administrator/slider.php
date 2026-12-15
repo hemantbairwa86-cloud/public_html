@@ -201,6 +201,7 @@
             $d_color = !empty($s_sets['desc_font_color']) ? $s_sets['desc_font_color'] : '#334155';
             $eyebrow_color = !empty($s_sets['eyebrow_color']) ? $s_sets['eyebrow_color'] : '#0f4a29';
             $trust_color = !empty($s_sets['trust_badge_color']) ? $s_sets['trust_badge_color'] : '#1e293b';
+            $btn_bg_color = !empty($s_sets['btn_bg_color']) ? $s_sets['btn_bg_color'] : '#0f4a29';
           ?>
 
           <!-- Top Row: Live Storefront Banner Preview + Global Slider Typography Settings -->
@@ -376,11 +377,15 @@
                     </div>
 
                     <div class="form-row mb-3">
-                      <div class="form-group col-md-6">
+                      <div class="form-group col-md-4">
                         <label for="eyebrow_color" class="font-weight-bold">Top Tag Color</label>
                         <input type="color" name="eyebrow_color" id="eyebrow_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($eyebrow_color); ?>">
                       </div>
-                      <div class="form-group col-md-6">
+                      <div class="form-group col-md-4">
+                        <label for="btn_bg_color" class="font-weight-bold">Button Color</label>
+                        <input type="color" name="btn_bg_color" id="btn_bg_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($btn_bg_color); ?>">
+                      </div>
+                      <div class="form-group col-md-4">
                         <label for="trust_badge_color" class="font-weight-bold">Bottom Badges Color</label>
                         <input type="color" name="trust_badge_color" id="trust_badge_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($trust_color); ?>">
                       </div>

@@ -96,6 +96,7 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
                     $d_color = !empty($s_sets['desc_font_color']) ? $s_sets['desc_font_color'] : '';
                     $eyebrow_color = !empty($s_sets['eyebrow_color']) ? $s_sets['eyebrow_color'] : '';
                     $trust_color = !empty($s_sets['trust_badge_color']) ? $s_sets['trust_badge_color'] : '';
+                    $btn_bg_color = !empty($s_sets['btn_bg_color']) ? $s_sets['btn_bg_color'] : '';
                   ?>
                   <div class="vp-eyebrow-pill" data-reveal="fade-down" data-reveal-delay="100" <?php echo !empty($eyebrow_color) ? 'style="color:'.htmlspecialchars($eyebrow_color).' !important;border-color:'.htmlspecialchars($eyebrow_color).' !important;"' : ''; ?>>
                     <i class="fa fa-leaf"></i> Authentic Swadeshi Ayurveda Since 1987
@@ -118,17 +119,16 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
 
                   <?php if(!empty($trust_color)){ ?>
                   <style>
-                    .hero-content-box .vp-hero-trust-row,
-                    .hero-content-box .vp-hero-trust-row *,
-                    .hero-content-box .hero-trust-badges,
-                    .hero-content-box .hero-trust-badges * {
+                    .hero-content-box .hero-badge-group .hero-badge-text,
+                    .hero-content-box .hero-badge-group .hero-badge-icon-circle,
+                    .hero-content-box .hero-badge-group .hero-badge-icon-circle i {
                       color: <?php echo htmlspecialchars($trust_color); ?> !important;
                       border-color: <?php echo htmlspecialchars($trust_color); ?> !important;
                     }
                   </style>
                   <?php } ?>
                   <div class="d-flex flex-wrap align-items-center gap-3" data-reveal="fade-up" data-reveal-delay="500">
-                    <a class="hero-btn-primary" href="<?php echo $btn_url; ?>">
+                    <a class="hero-btn-primary" href="<?php echo $btn_url; ?>" <?php echo !empty($btn_bg_color) ? 'style="background-color:'.htmlspecialchars($btn_bg_color).' !important;border-color:'.htmlspecialchars($btn_bg_color).' !important;"' : ''; ?>>
                       <span><?php echo $clean_btn; ?></span> <i class="fa fa-arrow-right ml-2"></i>
                     </a>
                   </div>
