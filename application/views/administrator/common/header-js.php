@@ -21,4 +21,11 @@
 <link rel="stylesheet" href="<?php echo  base_url(); ?>assest/administrator/css/custom-theme.css">
 <script type="text/javascript">
     var base_url = "<?php echo  base_url(); ?>";    
-</script> 
+</script>
+<style>
+  textarea.form-control {
+    height: auto !important;
+    min-height: 120px !important;
+    line-height: 1.5 !important;
+  }
+</style>

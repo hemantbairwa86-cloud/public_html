@@ -93,18 +93,24 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
                     <i class="fa fa-leaf"></i> Authentic Swadeshi Ayurveda Since 1987
                   </div>
 
+                  <?php
+                    $s_sets = function_exists('SliderSettings') ? SliderSettings() : array();
+                    $t_color = !empty($s_sets['title_font_color']) ? $s_sets['title_font_color'] : '';
+                    $sub_color = !empty($s_sets['subtitle_font_color']) ? $s_sets['subtitle_font_color'] : '';
+                    $d_color = !empty($s_sets['desc_font_color']) ? $s_sets['desc_font_color'] : '';
+                  ?>
                   <!-- Main Heading -->
-                  <h1 class="hero-title hero-title-animated" data-reveal="fade-up" data-reveal-delay="200">
+                  <h1 class="hero-title hero-title-animated" data-reveal="fade-up" data-reveal-delay="200" <?php echo !empty($t_color) ? 'style="color:'.htmlspecialchars($t_color).' !important;"' : ''; ?>>
                     <?php echo $raw_title; ?>
                   </h1>
 
                   <!-- Subtitle / Tagline -->
-                  <div class="hero-tagline" data-reveal="fade-up" data-reveal-delay="300">
+                  <div class="hero-tagline" data-reveal="fade-up" data-reveal-delay="300" <?php echo !empty($sub_color) ? 'style="color:'.htmlspecialchars($sub_color).' !important;"' : ''; ?>>
                     <?php echo $raw_sub; ?>
                   </div>
 
                   <!-- Short Description -->
-                  <p class="hero-desc" data-reveal="fade-up" data-reveal-delay="400">
+                  <p class="hero-desc" data-reveal="fade-up" data-reveal-delay="400" <?php echo !empty($d_color) ? 'style="color:'.htmlspecialchars($d_color).' !important;"' : ''; ?>>
                     <?php echo $raw_desc; ?>
                   </p>
 

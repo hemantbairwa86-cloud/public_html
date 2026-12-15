@@ -277,7 +277,7 @@
   color: #0A5C36;
 }
 .vp-badge {
-  position: absolute;
+  position: absolute; 
   top: -7px;
   right: -10px;
   background-color: #e74c3c;
@@ -441,9 +441,9 @@
 
         <!-- Center Rounded Search Bar -->
         <div class="col-lg-5 col-xl-5">
-          <div class="vp-search-box-wrap">
-            <input type="text" id="txt_search" class="vp-search-input" placeholder="Search for products (e.g. hair oil, churna, syrup...)" autocomplete="off" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
-            <button class="vp-search-btn" type="button" onclick="set_search_value();" title="Search">
+            <div class="vp-search-box-wrap">
+              <input type="text" id="txt_search" class="vp-search-input" placeholder="Search for products (e.g. hair oil, churna, syrup...)" autocomplete="off" value="<?php if(isset($_SESSION['txt_search']) && $_SESSION['txt_search']!=""){ echo trim($_SESSION['txt_search']); } ?>">
+              <button class="vp-search-btn" type="button" onclick="set_search_value();" title="Search">
               <i class="fa fa-search"></i>
             </button>
             <div id="vp-search-suggestions" class="vp-search-suggestions"></div>

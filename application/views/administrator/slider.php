@@ -193,9 +193,12 @@
             $s_sets = !empty($slider_settings) ? $slider_settings : SliderSettings();
             $t_font = !empty($s_sets['title_font_family']) ? $s_sets['title_font_family'] : 'Playfair Display';
             $t_size = !empty($s_sets['title_font_size']) ? $s_sets['title_font_size'] : '44px';
+            $t_color = !empty($s_sets['title_font_color']) ? $s_sets['title_font_color'] : '#0f4a29';
             $sub_font = !empty($s_sets['subtitle_font_family']) ? $s_sets['subtitle_font_family'] : 'Inter';
             $sub_size = !empty($s_sets['subtitle_font_size']) ? $s_sets['subtitle_font_size'] : '22px';
+            $sub_color = !empty($s_sets['subtitle_font_color']) ? $s_sets['subtitle_font_color'] : '#0f4a29';
             $d_size = !empty($s_sets['desc_font_size']) ? $s_sets['desc_font_size'] : '15px';
+            $d_color = !empty($s_sets['desc_font_color']) ? $s_sets['desc_font_color'] : '#334155';
           ?>
 
           <!-- Top Row: Live Storefront Banner Preview + Global Slider Typography Settings -->
@@ -342,15 +345,32 @@
                       </div>
                     </div>
 
-                    <div class="form-group mb-4">
-                      <label for="desc_font_size" class="font-weight-bold">Short Description Font Size</label>
-                      <select name="desc_font_size" id="desc_font_size" class="form-control">
-                        <option value="13px" <?php echo ($d_size == '13px') ? 'selected' : ''; ?>>13px</option>
-                        <option value="14px" <?php echo ($d_size == '14px') ? 'selected' : ''; ?>>14px</option>
-                        <option value="15px" <?php echo ($d_size == '15px') ? 'selected' : ''; ?>>15px (Default)</option>
-                        <option value="16px" <?php echo ($d_size == '16px') ? 'selected' : ''; ?>>16px</option>
-                        <option value="17px" <?php echo ($d_size == '17px') ? 'selected' : ''; ?>>17px</option>
-                      </select>
+                    <div class="form-row">
+                      <div class="form-group col-md-8 mb-4">
+                        <label for="desc_font_size" class="font-weight-bold">Short Description Font Size</label>
+                        <select name="desc_font_size" id="desc_font_size" class="form-control">
+                          <option value="13px" <?php echo ($d_size == '13px') ? 'selected' : ''; ?>>13px</option>
+                          <option value="14px" <?php echo ($d_size == '14px') ? 'selected' : ''; ?>>14px</option>
+                          <option value="15px" <?php echo ($d_size == '15px') ? 'selected' : ''; ?>>15px (Default)</option>
+                          <option value="16px" <?php echo ($d_size == '16px') ? 'selected' : ''; ?>>16px</option>
+                          <option value="17px" <?php echo ($d_size == '17px') ? 'selected' : ''; ?>>17px</option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-4 mb-4">
+                        <label for="desc_font_color" class="font-weight-bold">Desc Color</label>
+                        <input type="color" name="desc_font_color" id="desc_font_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($d_color); ?>">
+                      </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                      <div class="form-group col-md-6">
+                        <label for="title_font_color" class="font-weight-bold">Heading Color</label>
+                        <input type="color" name="title_font_color" id="title_font_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($t_color); ?>">
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="subtitle_font_color" class="font-weight-bold">Subtitle Color</label>
+                        <input type="color" name="subtitle_font_color" id="subtitle_font_color" class="form-control" style="height:38px;padding:3px;" value="<?php echo htmlspecialchars($sub_color); ?>">
+                      </div>
                     </div>
 
                     <button type="submit" class="btn btn-success btn-block py-2 font-weight-bold">
@@ -422,7 +442,7 @@
 
                     <div class="form-group mb-3">
                       <label for="description">Short Description</label>
-                      <textarea class="form-control" id="description" name="description" rows="3" placeholder="e.g. Discover our range of Ayurvedic & Herbal products for a healthier and happier life."><?php echo isset($description) ? $description : ''; ?></textarea>
+                      <textarea class="form-control" id="description" name="description" rows="6" style="height: 130px !important; min-height: 130px !important;" placeholder="e.g. Discover our range of Ayurvedic & Herbal products for a healthier and happier life."><?php echo isset($description) ? $description : ''; ?></textarea>
                     </div>
 
                     <div class="form-group mb-3">
