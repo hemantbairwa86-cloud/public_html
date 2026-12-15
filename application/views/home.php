@@ -361,12 +361,29 @@ $firm_name = defined('FIRM_NAME') ? FIRM_NAME : 'Venus Products';
       }
   ?>
   <!-- Third Party & Product Manufacturing Section Start -->
+  <style>
+    @media (min-width: 992px) {
+      .manufacturing-home-section .manufacturing-left-col {
+        display: flex;
+        flex-direction: column;
+      }
+      .manufacturing-home-section .manufacturing-img-container {
+        flex: 1;
+        display: flex;
+      }
+      .manufacturing-home-section .manufacturing-hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  </style>
   <section class="manufacturing-home-section" data-reveal="fade-up">
     <div class="container">
-      <div class="row align-items-center g-4 g-lg-5">
+      <div class="row align-items-stretch g-4 g-lg-5">
         
         <!-- Left Side Image & Badges (100% Dynamic from Admin) -->
-        <div class="col-lg-5 col-md-12" data-reveal="fade-right" data-reveal-delay="100">
+        <div class="col-lg-5 col-md-12 manufacturing-left-col" data-reveal="fade-right" data-reveal-delay="100">
           <div class="manufacturing-img-container">
             <img src="<?php echo $mfg_img_url; ?>" alt="<?php echo htmlspecialchars($mfg['main_heading'] ?? 'Manufacturing Venus Products'); ?>" class="manufacturing-hero-img">
           </div>
