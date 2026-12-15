@@ -36,10 +36,12 @@ class Slider extends MY_Controller  {
 				'subtitle_font_color'  => trim($this->input->post('subtitle_font_color')),
 				'desc_font_size'       => trim($this->input->post('desc_font_size')),
 				'desc_font_color'      => trim($this->input->post('desc_font_color')),
+				'eyebrow_color'        => trim($this->input->post('eyebrow_color')),
+				'trust_badge_color'    => trim($this->input->post('trust_badge_color')),
 				'updated_at'           => date('Y-m-d H:i:s')
 			);
 
-			foreach (array('title_font_color', 'subtitle_font_color', 'desc_font_color') as $col) {
+			foreach (array('title_font_color', 'subtitle_font_color', 'desc_font_color', 'eyebrow_color', 'trust_badge_color') as $col) {
 				if (!$this->db->field_exists($col, 'slider_settings')) {
 					$this->db->query("ALTER TABLE `slider_settings` ADD COLUMN `{$col}` VARCHAR(20) NULL");
 				}
